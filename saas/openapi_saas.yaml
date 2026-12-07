@@ -1,0 +1,363 @@
+openapi: 3.0.0
+info:
+  version: "1.33-saas"
+  title: Rede Vistorias ERP API — Guia SAAS
+  contact:
+    email: integracao@redevistorias.com.br
+  license:
+    name: Apache 2.0
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+  description: |
+    Documentação complementar da API da Rede Vistorias destinada **exclusivamente a unidades do tipo SAAS** para habilitar o **auto-aceite** e a **auto-atribuição de vistoriador** na criação de pedidos.
+
+    > Para a documentação completa de todos os endpoints da API (autenticação, upload, webhooks, listagem e demais tipos de pedido), acesse a [Documentação Padrão da API](../latest).
+
+    ### Como funciona o fluxo SAAS
+
+    Quando um pedido é criado via `POST /orders` para uma unidade executora do tipo **SAAS** e o payload informa o objeto `inspector` na raiz da requisição:
+    1. O pedido é **aceito automaticamente** (`ACCEPTED`), sem necessidade de aprovação manual no painel.
+    2. A plataforma busca o **vistoriador ativo** pertencente à unidade executora (`details.franchisee_id`).
+    3. O pedido é **agendado e atribuído automaticamente** (`ASSIGNED`) seguindo as regras de vistoria acompanhada ou data de liberação (`details.allowed_at_date`).
+    4. Caso a unidade executora **não** seja do tipo SAAS, o campo `inspector` é ignorado silenciosamente e o pedido segue o fluxo padrão.
+
+    ---
+
+    ### Regras de Busca do Vistoriador (`inspector`)
+
+    A busca considera apenas vistoriadores ativos da unidade executora na seguinte ordem de prioridade:
+    1. **`inspector.document`**: comparação por CPF/documento (ignorando pontuação).
+    2. **`inspector.email`**: comparação exata (case-insensitive).
+    3. **`inspector.name`**: correspondência tolerante a acentos, maiúsculas/minúsculas e espaços extras:
+       - Primeiro tenta match exato normalizado;
+       - Se não encontrar, tenta match por tokens contidos (ex.: `"Joao Silva"` encontra `"João Carlos da Silva"`), desde que haja apenas **1** candidato compatível.
+
+    ---
+
+    ### Regras de Agendamento Automático
+
+    | Cenário | Data | Horário (duração 1h) | `flextime` |
+    | :--- | :--- | :--- | :--- |
+    | **Vistoria acompanhada** (`accompanied_inspection.is_accompanied = true` e `schedule_date` válido) | Data do `schedule_date` | Horário do `schedule_date` até `+1h` | `false` |
+    | **Não acompanhada com `allowed_at_date`** (horário explícito ≠ `00:00`) | Data do `allowed_at_date` | Horário do `allowed_at_date` até `+1h` | `true` |
+    | **Não acompanhada com `allowed_at_date`** (sem horário ou `00:00:00`) | Data do `allowed_at_date` | 1º slot livre de 1h entre `08:00` e `18:00` (considera agenda e indisponibilidades; fallback `08:00–09:00`) | `true` |
+    | **Não acompanhada sem `allowed_at_date`** (ou data no passado) | Próximo dia útil (seg–sex) | 1º slot livre de 1h entre `08:00` e `18:00` (considera agenda e indisponibilidades; fallback `08:00–09:00`) | `true` |
+
+    ---
+
+    ### Tratamento de Falhas na Atribuição (`warning`)
+
+    O pedido **nunca falha** por problemas ao localizar ou atribuir o vistoriador. Se o aceite automático ocorrer mas não for possível atribuir, o pedido permanece `ACCEPTED` para atribuição manual e a resposta inclui o objeto `warning`:
+
+    | Código | Motivo |
+    | :--- | :--- |
+    | `INSPECTOR_NOT_FOUND` | Nenhum vistoriador ativo encontrado na unidade SAAS para os critérios informados. |
+    | `INSPECTOR_AMBIGUOUS` | Mais de um vistoriador ativo compatível com o critério informado (envie `document` ou `email` para desambiguar). |
+    | `INSPECTOR_DEVICE_NOT_CONNECTED` | O vistoriador encontrado ainda não possui dispositivo conectado no aplicativo. |
+    | `AUTO_ASSIGN_FAILED` | Erro interno inesperado ao tentar atribuir; o pedido permanece aceito para agendamento manual. |
+
+    ---
+
+    ### Webhooks (`order.accepted` e `inspection.assigned`)
+
+    Após a resposta da criação do pedido, os webhooks são disparados de forma assíncrona na seguinte ordem:
+    1. **`order.accepted`** (`status: "ACCEPTED"`): enviado imediatamente após a resposta da requisição.
+    2. **`inspection.assigned`** (`status: "ASSIGNED"`): enviado em seguida quando a auto-atribuição é concluída, com um pequeno atraso intencional (~1 segundo) para garantir o recebimento após o `order.accepted`.
+
+    > **Importante:** Por serem processados de forma assíncrona em fila, os webhooks podem chegar com algum atraso em relação à resposta síncrona do `POST /orders`.
+
+servers:
+  - url: https://api.sandbox.redevistorias.com.br/erp
+    description: Sandbox
+  - url: https://api.redevistorias.com.br/erp
+    description: Produção
+
+tags:
+  - name: Pedidos (SAAS)
+    description: Criação de pedidos com auto-aceite e auto-atribuição de vistoriador para franquias do tipo SAAS.
+
+paths:
+  /orders:
+    post:
+      tags:
+        - Pedidos (SAAS)
+      summary: Criar pedido com auto-atribuição de vistoriador (SAAS)
+      description: |
+        Cria um novo pedido de vistoria direcionado a uma unidade SAAS (`details.franchisee_id`) com o objeto opcional `inspector` na raiz do payload.
+      operationId: createSaasOrder
+      parameters:
+        - in: header
+          name: Authorization
+          required: true
+          example: Bearer eyJ0eXAiOiJKV1QiL...
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaasOrderRequest"
+            examples:
+              naoAcompanhadaComDataLiberacao:
+                summary: Não acompanhada com allowed_at_date
+                value:
+                  details:
+                    building_id: AP-402
+                    building_type: Apartamento
+                    area: 72.5
+                    inspection_type: entrada
+                    furnished: unfurnished
+                    franchisee_id: 374
+                    allowed_at_date: "2026-12-10 14:00:00"
+                  address:
+                    street: Rua das Flores
+                    number: "120"
+                    neighborhood: Centro
+                    city: Porto Alegre
+                    state: RS
+                    zipcode: "90000-000"
+                  inspector:
+                    name: Joao Silva
+              acompanhada:
+                summary: Vistoria acompanhada com document e email
+                value:
+                  details:
+                    building_id: CASA-15
+                    building_type: Casa
+                    area: 140
+                    inspection_type: entrada
+                    furnished: semi-furnished
+                    franchisee_id: 374
+                  address:
+                    street: Av. Brasil
+                    number: "500"
+                    neighborhood: Jardins
+                    city: Porto Alegre
+                    state: RS
+                    zipcode: "90000-000"
+                  accompanied_inspection:
+                    is_accompanied: true
+                    companion_name: Maria Souza
+                    companion_contact: "(51) 99999-0000"
+                    schedule_date: "2026-12-12 10:30:00"
+                  inspector:
+                    name: João Silva
+                    document: "123.456.789-00"
+                    email: joao@imobiliaria.com.br
+      responses:
+        "200":
+          description: Pedido criado com sucesso (com ou sem warning na auto-atribuição)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaasOrderResponse"
+              examples:
+                atribuidoComSucesso:
+                  summary: Auto-aceito e atribuído com sucesso
+                  value:
+                    code: PVLE.374.00123
+                    price: "75.00"
+                    status: ASSIGNED
+                    inspector: João Silva
+                aceitoComWarning:
+                  summary: Auto-aceito, mas sem atribuição (com warning)
+                  value:
+                    code: PVLE.374.00124
+                    price: "75.00"
+                    status: ACCEPTED
+                    warning:
+                      code: INSPECTOR_NOT_FOUND
+                      message: Order was accepted, but no active inspector matched the provided criteria.
+        "400":
+          description: Payload inválido
+        "401":
+          description: Não autorizado
+
+components:
+  schemas:
+    SaasOrderRequest:
+      type: object
+      required:
+        - details
+        - address
+      properties:
+        details:
+          $ref: "#/components/schemas/Details"
+        address:
+          $ref: "#/components/schemas/Address"
+        accompanied_inspection:
+          $ref: "#/components/schemas/AccompaniedInspection"
+        inspector:
+          $ref: "#/components/schemas/Inspector"
+    Details:
+      type: object
+      required:
+        - building_type
+        - area
+        - inspection_type
+        - furnished
+      properties:
+        building_id:
+          type: string
+          nullable: true
+          example: AP-402
+          description: Identificação do imóvel.
+        building_type:
+          type: string
+          enum:
+            - Apartamento
+            - Casa
+            - Galpão
+            - Garagem
+            - Kitinete
+            - Loft
+            - Loja
+            - Prédio
+            - Sala
+            - Duplex
+            - Terreno
+          example: Apartamento
+        area:
+          type: number
+          example: 72.5
+          description: Área do imóvel em m².
+        inspection_type:
+          type: string
+          enum:
+            - entrada
+            - inventario
+            - saida
+            - transferencia
+            - conferencia
+            - fotosDeCaptacao
+            - tourVirtual
+            - aditivo
+          example: entrada
+        furnished:
+          type: string
+          enum:
+            - furnished
+            - semi-furnished
+            - unfurnished
+          example: unfurnished
+        franchisee_id:
+          type: integer
+          example: 374
+          description: ID da unidade SAAS executora do pedido.
+        allowed_at_date:
+          type: string
+          example: "2026-12-10 14:00:00"
+          description: Data e hora de liberação do imóvel (`YYYY-MM-DD HH:mm:ss` ou `YYYY-MM-DD`). Utilizado no agendamento automático quando a vistoria não é acompanhada.
+    Address:
+      type: object
+      required:
+        - street
+        - number
+        - neighborhood
+        - city
+        - state
+      properties:
+        street:
+          type: string
+          example: Rua das Flores
+        number:
+          type: string
+          example: "120"
+        complement:
+          type: string
+          nullable: true
+        neighborhood:
+          type: string
+          example: Centro
+        city:
+          type: string
+          example: Porto Alegre
+        state:
+          type: string
+          example: RS
+        zipcode:
+          type: string
+          example: "90000-000"
+    AccompaniedInspection:
+      type: object
+      properties:
+        is_accompanied:
+          type: boolean
+          nullable: true
+          example: true
+        companion_name:
+          type: string
+          nullable: true
+          example: Maria Souza
+        companion_contact:
+          type: string
+          nullable: true
+          example: "(51) 99999-0000"
+        schedule_date:
+          type: string
+          nullable: true
+          example: "2026-12-12 10:30:00"
+          description: Data e hora da vistoria acompanhada (`YYYY-MM-DD HH:mm:ss`). Quando `is_accompanied` é `true`, define o horário fixo (`flextime = false`).
+    Inspector:
+      type: object
+      nullable: true
+      description: Critérios para busca e auto-atribuição de vistoriador ativo na unidade SAAS. Ao menos um campo deve ser informado.
+      properties:
+        document:
+          type: string
+          nullable: true
+          example: "123.456.789-00"
+          description: CPF/documento do vistoriador (prioridade 1 na busca).
+        email:
+          type: string
+          nullable: true
+          example: joao@imobiliaria.com.br
+          description: E-mail do vistoriador (prioridade 2 na busca).
+        name:
+          type: string
+          nullable: true
+          example: Joao Silva
+          description: Nome do vistoriador com busca tolerante a acentos, caixa e espaços (prioridade 3 na busca).
+    SaasOrderResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          example: PVLE.374.00123
+          description: Código do pedido criado.
+        price:
+          type: string
+          nullable: true
+          example: "75.00"
+          description: Valor em créditos formatado.
+        status:
+          type: string
+          nullable: true
+          enum:
+            - ACCEPTED
+            - ASSIGNED
+          example: ASSIGNED
+          description: Status atual do pedido retornado quando o objeto `inspector` é enviado.
+        inspector:
+          type: string
+          nullable: true
+          example: João Silva
+          description: Nome do vistoriador atribuído automaticamente (quando a atribuição é concluída).
+        warning:
+          $ref: "#/components/schemas/AutoAssignWarning"
+    AutoAssignWarning:
+      type: object
+      nullable: true
+      description: Retornado apenas quando o pedido foi aceito (`ACCEPTED`), mas não pôde ser atribuído automaticamente.
+      properties:
+        code:
+          type: string
+          enum:
+            - INSPECTOR_NOT_FOUND
+            - INSPECTOR_AMBIGUOUS
+            - INSPECTOR_DEVICE_NOT_CONNECTED
+            - AUTO_ASSIGN_FAILED
+          example: INSPECTOR_NOT_FOUND
+        message:
+          type: string
+          example: Order was accepted, but no active inspector matched the provided criteria.

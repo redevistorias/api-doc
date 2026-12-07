@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf8" />
+  <title>Rede Vistorias ERP API — Guia SAAS</title>
+  <!-- needed for adaptive design -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+  <script src="https://cdn.redocly.com/redoc/v2.5.3/bundles/redoc.standalone.js"></script><style data-styled="true" data-styled-version="6.5.3">.gVqSrK{width:calc(100% - 40%);padding:0 40px;}/*!sc*/
+@media print,screen and (max-width: 75rem){.gVqSrK{width:100%;padding:40px 40px;}}/*!sc*/
+.gOILhW{width:calc(100% - 40%);padding:0 40px;}/*!sc*/
+@media print,screen and (max-width: 75rem){.gOILhW{width:100%;padding:0px 40px;}}/*!sc*/
+data-styled.g5[id="sc-hKwBjT"]{content:"gVqSrK,gOILhW,"}/*!sc*/
+.jVjTxq{padding:40px 0;}/*!sc*/
+.jVjTxq:last-child{min-height:calc(100vh + 1px);}/*!sc*/
+.jVjTxq>.jVjTxq:last-child{min-height:initial;}/*!sc*/
+@media print,screen and (max-width: 75rem){.jVjTxq{padding:0;}}/*!sc*/
+.fwcblJ{padding:40px 0;position:relative;}/*!sc*/
+.fwcblJ:last-child{min-height:calc(100vh + 1px);}/*!sc*/
+.fwcblJ>.fwcblJ:last-child{min-height:initial;}/*!sc*/
+@media print,screen and (max-width: 75rem){.fwcblJ{padding:0;}}/*!sc*/
+.fwcblJ:not(:last-of-type):after{position:absolute;bottom:0;width:100%;display:block;content:'';border-bottom:1px solid rgba(0, 0, 0, 0.2);}/*!sc*/
+data-styled.g6[id="sc-eCIkAO"]{content:"jVjTxq,fwcblJ,"}/*!sc*/
+.eMcwSW{width:40%;color:#ffffff;background-color:#263238;padding:0 40px;}/*!sc*/
+@media print,screen and (max-width: 75rem){.eMcwSW{width:100%;padding:40px 40px;}}/*!sc*/
+data-styled.g7[id="sc-jRQBiJ"]{content:"eMcwSW,"}/*!sc*/
+.hCcvSb{background-color:#263238;}/*!sc*/
+data-styled.g8[id="sc-gKckzE"]{content:"hCcvSb,"}/*!sc*/
+.gBxmSK{display:flex;width:100%;padding:0;}/*!sc*/
+@media print,screen and (max-width: 75rem){.gBxmSK{flex-direction:column;}}/*!sc*/
+data-styled.g9[id="sc-iCfNyT"]{content:"gBxmSK,"}/*!sc*/
+.dJDVAu{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.85714em;line-height:1.6em;color:#333333;}/*!sc*/
+data-styled.g10[id="sc-furwPO"]{content:"dJDVAu,"}/*!sc*/
+.chDmIx{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.57143em;line-height:1.6em;color:#333333;margin:0 0 20px;}/*!sc*/
+data-styled.g11[id="sc-pVUti"]{content:"chDmIx,"}/*!sc*/
+.eLZTZJ{color:#ffffff;}/*!sc*/
+data-styled.g13[id="sc-kDTkBQ"]{content:"eLZTZJ,"}/*!sc*/
+.DLudH{border-bottom:1px solid rgba(38, 50, 56, 0.3);margin:1em 0 1em 0;color:rgba(38, 50, 56, 0.5);font-weight:normal;text-transform:uppercase;font-size:0.929em;line-height:20px;}/*!sc*/
+data-styled.g14[id="sc-iqsgXZ"]{content:"DLudH,"}/*!sc*/
+.bVILEW{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.bVILEW:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+h1:hover>.bVILEW::before,h2:hover>.bVILEW::before,.bVILEW:hover::before{visibility:visible;}/*!sc*/
+data-styled.g15[id="sc-crHjOq"]{content:"bVILEW,"}/*!sc*/
+.enbFWE{height:18px;width:18px;min-width:18px;vertical-align:middle;float:right;transition:transform 0.2s ease-out;transform:rotateZ(-90deg);}/*!sc*/
+.gSzOLk{height:18px;width:18px;min-width:18px;vertical-align:middle;transition:transform 0.2s ease-out;transform:rotateZ(-90deg);}/*!sc*/
+.ixKnVW{height:1.5em;width:1.5em;min-width:1.5em;vertical-align:middle;float:left;transition:transform 0.2s ease-out;transform:rotateZ(-90deg);}/*!sc*/
+.ixKnVW polygon{fill:#1d8127;}/*!sc*/
+.dSdygy{height:20px;width:20px;min-width:20px;vertical-align:middle;float:right;transition:transform 0.2s ease-out;transform:rotateZ(0);}/*!sc*/
+.dSdygy polygon{fill:white;}/*!sc*/
+data-styled.g16[id="sc-eggkz"]{content:"enbFWE,gSzOLk,ixKnVW,dSdygy,"}/*!sc*/
+.dNdvDo{border-left:1px solid #7c7cbb;box-sizing:border-box;position:relative;padding:10px 10px 10px 0;}/*!sc*/
+@media screen and (max-width: 50rem){.dNdvDo{display:block;overflow:hidden;}}/*!sc*/
+tr:first-of-type>.dNdvDo,tr.last>.dNdvDo{border-left-width:0;background-position:top left;background-repeat:no-repeat;background-size:1px 100%;}/*!sc*/
+tr:first-of-type>.dNdvDo{background-image:linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 22px,
+      #7c7cbb 22px,
+      #7c7cbb 100%
+    );}/*!sc*/
+tr.last>.dNdvDo{background-image:linear-gradient(
+      to bottom,
+      #7c7cbb 0%,
+      #7c7cbb 22px,
+      transparent 22px,
+      transparent 100%
+    );}/*!sc*/
+tr.last+tr>.dNdvDo{border-left-color:transparent;}/*!sc*/
+tr.last:first-child>.dNdvDo{background:none;border-left-color:transparent;}/*!sc*/
+data-styled.g19[id="sc-hBUSYK"]{content:"dNdvDo,"}/*!sc*/
+.ieQgBm{vertical-align:top;line-height:20px;white-space:nowrap;font-size:13px;font-family:Courier,monospace;}/*!sc*/
+.ieQgBm.deprecated{text-decoration:line-through;color:#707070;}/*!sc*/
+data-styled.g21[id="sc-fFelbd"]{content:"ieQgBm,"}/*!sc*/
+.bFOtZh{border-bottom:1px solid #9fb4be;padding:10px 0;width:75%;box-sizing:border-box;}/*!sc*/
+tr.expanded .bFOtZh{border-bottom:none;}/*!sc*/
+@media screen and (max-width: 50rem){.bFOtZh{padding:0 20px;border-bottom:none;border-left:1px solid #7c7cbb;}tr.last>.bFOtZh{border-left:none;}}/*!sc*/
+data-styled.g22[id="sc-bkkgYE"]{content:"bFOtZh,"}/*!sc*/
+.gBKsqD{color:#7c7cbb;font-family:Courier,monospace;margin-right:10px;}/*!sc*/
+.gBKsqD::before{content:'';display:inline-block;vertical-align:middle;width:10px;height:1px;background:#7c7cbb;}/*!sc*/
+.gBKsqD::after{content:'';display:inline-block;vertical-align:middle;width:1px;background:#7c7cbb;height:7px;}/*!sc*/
+data-styled.g23[id="sc-ieedpP"]{content:"gBKsqD,"}/*!sc*/
+.hVPLuE{border-collapse:separate;border-radius:3px;font-size:14px;border-spacing:0;width:100%;}/*!sc*/
+.hVPLuE >tr{vertical-align:middle;}/*!sc*/
+@media screen and (max-width: 50rem){.hVPLuE{display:block;}.hVPLuE >tr,.hVPLuE >tbody>tr{display:block;}}/*!sc*/
+@media screen and (max-width: 50rem) and (-ms-high-contrast:none){.hVPLuE td{float:left;width:100%;}}/*!sc*/
+.hVPLuE .sc-dJjZnq,.hVPLuE .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq,.hVPLuE .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq{margin:1em;margin-right:0;background:#fafafa;}/*!sc*/
+.hVPLuE .sc-dJjZnq .sc-dJjZnq,.hVPLuE .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq,.hVPLuE .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq .sc-dJjZnq{background:#ffffff;}/*!sc*/
+data-styled.g25[id="sc-hGPAwl"]{content:"hVPLuE,"}/*!sc*/
+.eYSiUI >ul{list-style:none;padding:0;margin:0;margin:0 -5px;}/*!sc*/
+.eYSiUI >ul >li{padding:5px 10px;display:inline-block;background-color:#11171a;border-bottom:1px solid rgba(0, 0, 0, 0.5);cursor:pointer;text-align:center;outline:none;color:#ccc;margin:0 5px 5px 5px;border:1px solid #07090b;border-radius:5px;min-width:60px;font-size:0.9em;font-weight:bold;}/*!sc*/
+.eYSiUI >ul >li.react-tabs__tab--selected{color:#333333;background:#ffffff;}/*!sc*/
+.eYSiUI >ul >li.react-tabs__tab--selected:focus{outline:auto;}/*!sc*/
+.eYSiUI >ul >li:only-child{flex:none;min-width:100px;}/*!sc*/
+.eYSiUI >ul >li.tab-success{color:#1d8127;}/*!sc*/
+.eYSiUI >ul >li.tab-redirect{color:#ffa500;}/*!sc*/
+.eYSiUI >ul >li.tab-info{color:#87ceeb;}/*!sc*/
+.eYSiUI >ul >li.tab-error{color:#d41f1c;}/*!sc*/
+.eYSiUI >.react-tabs__tab-panel{background:#11171a;}/*!sc*/
+.eYSiUI >.react-tabs__tab-panel>div,.eYSiUI >.react-tabs__tab-panel>pre{padding:20px;margin:0;}/*!sc*/
+.eYSiUI >.react-tabs__tab-panel>div>pre{padding:0;}/*!sc*/
+data-styled.g31[id="sc-cxpUrY"]{content:"eYSiUI,"}/*!sc*/
+.cJMweq code[class*='language-'],.cJMweq pre[class*='language-']{text-shadow:0 -0.1em 0.2em black;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none;}/*!sc*/
+@media print{.cJMweq code[class*='language-'],.cJMweq pre[class*='language-']{text-shadow:none;}}/*!sc*/
+.cJMweq pre[class*='language-']{padding:1em;margin:0.5em 0;overflow:auto;}/*!sc*/
+.cJMweq .token.comment,.cJMweq .token.prolog,.cJMweq .token.doctype,.cJMweq .token.cdata{color:hsl(30, 20%, 50%);}/*!sc*/
+.cJMweq .token.punctuation{opacity:0.7;}/*!sc*/
+.cJMweq .namespace{opacity:0.7;}/*!sc*/
+.cJMweq .token.property,.cJMweq .token.tag,.cJMweq .token.number,.cJMweq .token.constant,.cJMweq .token.symbol{color:#4a8bb3;}/*!sc*/
+.cJMweq .token.boolean{color:#e64441;}/*!sc*/
+.cJMweq .token.selector,.cJMweq .token.attr-name,.cJMweq .token.string,.cJMweq .token.char,.cJMweq .token.builtin,.cJMweq .token.inserted{color:#a0fbaa;}/*!sc*/
+.cJMweq .token.selector+a,.cJMweq .token.attr-name+a,.cJMweq .token.string+a,.cJMweq .token.char+a,.cJMweq .token.builtin+a,.cJMweq .token.inserted+a,.cJMweq .token.selector+a:visited,.cJMweq .token.attr-name+a:visited,.cJMweq .token.string+a:visited,.cJMweq .token.char+a:visited,.cJMweq .token.builtin+a:visited,.cJMweq .token.inserted+a:visited{color:#4ed2ba;text-decoration:underline;}/*!sc*/
+.cJMweq .token.property.string{color:white;}/*!sc*/
+.cJMweq .token.operator,.cJMweq .token.entity,.cJMweq .token.url,.cJMweq .token.variable{color:hsl(40, 90%, 60%);}/*!sc*/
+.cJMweq .token.atrule,.cJMweq .token.attr-value,.cJMweq .token.keyword{color:hsl(350, 40%, 70%);}/*!sc*/
+.cJMweq .token.regex,.cJMweq .token.important{color:#e90;}/*!sc*/
+.cJMweq .token.important,.cJMweq .token.bold{font-weight:bold;}/*!sc*/
+.cJMweq .token.italic{font-style:italic;}/*!sc*/
+.cJMweq .token.entity{cursor:help;}/*!sc*/
+.cJMweq .token.deleted{color:red;}/*!sc*/
+data-styled.g33[id="sc-iJKPHa"]{content:"cJMweq,"}/*!sc*/
+.gwYevq{opacity:0.7;transition:opacity 0.3s ease;text-align:right;}/*!sc*/
+.gwYevq:focus-within{opacity:1;}/*!sc*/
+.gwYevq >button{background-color:transparent;border:0;color:inherit;padding:2px 10px;font-family:Roboto,sans-serif;font-size:14px;line-height:1.5em;cursor:pointer;outline:0;}/*!sc*/
+.gwYevq >button :hover,.gwYevq >button :focus{background:rgba(255, 255, 255, 0.1);}/*!sc*/
+data-styled.g34[id="sc-giYgZj"]{content:"gwYevq,"}/*!sc*/
+.dUzxWi{position:relative;}/*!sc*/
+data-styled.g38[id="sc-kLwfci"]{content:"dUzxWi,"}/*!sc*/
+.jhBcp{position:absolute;pointer-events:none;z-index:1;top:50%;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%);right:8px;margin:auto;text-align:center;}/*!sc*/
+.jhBcp polyline{color:white;}/*!sc*/
+data-styled.g39[id="sc-ikJwur"]{content:"jhBcp,"}/*!sc*/
+.ifPiq{box-sizing:border-box;min-width:100px;outline:none;display:inline-block;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.5);vertical-align:bottom;padding:2px 0px 2px 6px;position:relative;width:auto;background:white;color:#263238;font-family:Montserrat,sans-serif;font-size:0.929em;line-height:1.5em;cursor:pointer;transition:border 0.25s ease,color 0.25s ease,box-shadow 0.25s ease;}/*!sc*/
+.ifPiq label{box-sizing:border-box;min-width:100px;outline:none;display:inline-block;font-family:Montserrat,sans-serif;color:#333333;vertical-align:bottom;width:auto;text-transform:none;padding:0 22px 0 4px;font-size:0.929em;line-height:1.5em;font-family:inherit;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}/*!sc*/
+.ifPiq .dropdown-select{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;border:none;appearance:none;cursor:pointer;color:#333333;line-height:inherit;font-family:inherit;}/*!sc*/
+.ifPiq:hover,.ifPiq:focus-within{border:1px solid #32329f;color:#32329f;box-shadow:0px 0px 0px 1px #32329f;}/*!sc*/
+data-styled.g40[id="sc-jJoSXA"]{content:"ifPiq,"}/*!sc*/
+.kNPqqp{margin-left:10px;text-transform:none;font-size:0.929em;color:black;}/*!sc*/
+data-styled.g42[id="sc-gWWZvT"]{content:"kNPqqp,"}/*!sc*/
+.dfyrVQ{font-family:Roboto,sans-serif;font-weight:400;line-height:1.5em;}/*!sc*/
+.dfyrVQ p:last-child{margin-bottom:0;}/*!sc*/
+.dfyrVQ h1{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.85714em;line-height:1.6em;color:#32329f;margin-top:0;}/*!sc*/
+.dfyrVQ h2{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.57143em;line-height:1.6em;color:#333333;}/*!sc*/
+.dfyrVQ code{color:#e53935;background-color:rgba(38, 50, 56, 0.05);font-family:Courier,monospace;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.1);padding:0 5px;font-size:13px;font-weight:400;word-break:break-word;}/*!sc*/
+.dfyrVQ pre{font-family:Courier,monospace;white-space:pre;background-color:#11171a;color:white;padding:20px;overflow-x:auto;line-height:normal;border-radius:0;border:1px solid rgba(38, 50, 56, 0.1);}/*!sc*/
+.dfyrVQ pre code{background-color:transparent;color:white;padding:0;}/*!sc*/
+.dfyrVQ pre code:before,.dfyrVQ pre code:after{content:none;}/*!sc*/
+.dfyrVQ blockquote{margin:0;margin-bottom:1em;padding:0 15px;color:#777;border-left:4px solid #ddd;}/*!sc*/
+.dfyrVQ img{max-width:100%;box-sizing:content-box;}/*!sc*/
+.dfyrVQ ul,.dfyrVQ ol{padding-left:2em;margin:0;margin-bottom:1em;}/*!sc*/
+.dfyrVQ ul ul,.dfyrVQ ol ul,.dfyrVQ ul ol,.dfyrVQ ol ol{margin-bottom:0;margin-top:0;}/*!sc*/
+.dfyrVQ table{display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all;border-collapse:collapse;border-spacing:0;margin-top:1.5em;margin-bottom:1.5em;}/*!sc*/
+.dfyrVQ table tr{background-color:#fff;border-top:1px solid #ccc;}/*!sc*/
+.dfyrVQ table tr:nth-child(2n){background-color:#fafafa;}/*!sc*/
+.dfyrVQ table th,.dfyrVQ table td{padding:6px 13px;border:1px solid #ddd;}/*!sc*/
+.dfyrVQ table th{text-align:left;font-weight:bold;}/*!sc*/
+.dfyrVQ .share-link{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.dfyrVQ .share-link:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+.dfyrVQ h1:hover>.share-link::before,.dfyrVQ h2:hover>.share-link::before,.dfyrVQ .share-link:hover::before{visibility:visible;}/*!sc*/
+.dfyrVQ a{text-decoration:auto;color:#32329f;}/*!sc*/
+.dfyrVQ a:visited{color:#32329f;}/*!sc*/
+.dfyrVQ a:hover{color:#6868cf;text-decoration:auto;}/*!sc*/
+.eghoXK{font-family:Roboto,sans-serif;font-weight:400;line-height:1.5em;}/*!sc*/
+.eghoXK p:last-child{margin-bottom:0;}/*!sc*/
+.eghoXK p:first-child{margin-top:0;}/*!sc*/
+.eghoXK p:last-child{margin-bottom:0;}/*!sc*/
+.eghoXK h1{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.85714em;line-height:1.6em;color:#32329f;margin-top:0;}/*!sc*/
+.eghoXK h2{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.57143em;line-height:1.6em;color:#333333;}/*!sc*/
+.eghoXK code{color:#e53935;background-color:rgba(38, 50, 56, 0.05);font-family:Courier,monospace;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.1);padding:0 5px;font-size:13px;font-weight:400;word-break:break-word;}/*!sc*/
+.eghoXK pre{font-family:Courier,monospace;white-space:pre;background-color:#11171a;color:white;padding:20px;overflow-x:auto;line-height:normal;border-radius:0;border:1px solid rgba(38, 50, 56, 0.1);}/*!sc*/
+.eghoXK pre code{background-color:transparent;color:white;padding:0;}/*!sc*/
+.eghoXK pre code:before,.eghoXK pre code:after{content:none;}/*!sc*/
+.eghoXK blockquote{margin:0;margin-bottom:1em;padding:0 15px;color:#777;border-left:4px solid #ddd;}/*!sc*/
+.eghoXK img{max-width:100%;box-sizing:content-box;}/*!sc*/
+.eghoXK ul,.eghoXK ol{padding-left:2em;margin:0;margin-bottom:1em;}/*!sc*/
+.eghoXK ul ul,.eghoXK ol ul,.eghoXK ul ol,.eghoXK ol ol{margin-bottom:0;margin-top:0;}/*!sc*/
+.eghoXK table{display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all;border-collapse:collapse;border-spacing:0;margin-top:1.5em;margin-bottom:1.5em;}/*!sc*/
+.eghoXK table tr{background-color:#fff;border-top:1px solid #ccc;}/*!sc*/
+.eghoXK table tr:nth-child(2n){background-color:#fafafa;}/*!sc*/
+.eghoXK table th,.eghoXK table td{padding:6px 13px;border:1px solid #ddd;}/*!sc*/
+.eghoXK table th{text-align:left;font-weight:bold;}/*!sc*/
+.eghoXK .share-link{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.eghoXK .share-link:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+.eghoXK h1:hover>.share-link::before,.eghoXK h2:hover>.share-link::before,.eghoXK .share-link:hover::before{visibility:visible;}/*!sc*/
+.eghoXK a{text-decoration:auto;color:#32329f;}/*!sc*/
+.eghoXK a:visited{color:#32329f;}/*!sc*/
+.eghoXK a:hover{color:#6868cf;text-decoration:auto;}/*!sc*/
+.tnexS{font-family:Roboto,sans-serif;font-weight:400;line-height:1.5em;}/*!sc*/
+.tnexS p:last-child{margin-bottom:0;}/*!sc*/
+.tnexS p:first-child{margin-top:0;}/*!sc*/
+.tnexS p:last-child{margin-bottom:0;}/*!sc*/
+.tnexS p{display:inline-block;}/*!sc*/
+.tnexS h1{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.85714em;line-height:1.6em;color:#32329f;margin-top:0;}/*!sc*/
+.tnexS h2{font-family:Montserrat,sans-serif;font-weight:400;font-size:1.57143em;line-height:1.6em;color:#333333;}/*!sc*/
+.tnexS code{color:#e53935;background-color:rgba(38, 50, 56, 0.05);font-family:Courier,monospace;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.1);padding:0 5px;font-size:13px;font-weight:400;word-break:break-word;}/*!sc*/
+.tnexS pre{font-family:Courier,monospace;white-space:pre;background-color:#11171a;color:white;padding:20px;overflow-x:auto;line-height:normal;border-radius:0;border:1px solid rgba(38, 50, 56, 0.1);}/*!sc*/
+.tnexS pre code{background-color:transparent;color:white;padding:0;}/*!sc*/
+.tnexS pre code:before,.tnexS pre code:after{content:none;}/*!sc*/
+.tnexS blockquote{margin:0;margin-bottom:1em;padding:0 15px;color:#777;border-left:4px solid #ddd;}/*!sc*/
+.tnexS img{max-width:100%;box-sizing:content-box;}/*!sc*/
+.tnexS ul,.tnexS ol{padding-left:2em;margin:0;margin-bottom:1em;}/*!sc*/
+.tnexS ul ul,.tnexS ol ul,.tnexS ul ol,.tnexS ol ol{margin-bottom:0;margin-top:0;}/*!sc*/
+.tnexS table{display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all;border-collapse:collapse;border-spacing:0;margin-top:1.5em;margin-bottom:1.5em;}/*!sc*/
+.tnexS table tr{background-color:#fff;border-top:1px solid #ccc;}/*!sc*/
+.tnexS table tr:nth-child(2n){background-color:#fafafa;}/*!sc*/
+.tnexS table th,.tnexS table td{padding:6px 13px;border:1px solid #ddd;}/*!sc*/
+.tnexS table th{text-align:left;font-weight:bold;}/*!sc*/
+.tnexS .share-link{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.tnexS .share-link:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+.tnexS h1:hover>.share-link::before,.tnexS h2:hover>.share-link::before,.tnexS .share-link:hover::before{visibility:visible;}/*!sc*/
+.tnexS a{text-decoration:auto;color:#32329f;}/*!sc*/
+.tnexS a:visited{color:#32329f;}/*!sc*/
+.tnexS a:hover{color:#6868cf;text-decoration:auto;}/*!sc*/
+data-styled.g43[id="sc-cCcVtu"]{content:"dfyrVQ,eghoXK,tnexS,"}/*!sc*/
+.hsJTWw{display:inline;}/*!sc*/
+data-styled.g44[id="sc-cidDfp"]{content:"hsJTWw,"}/*!sc*/
+.jIotxr{position:relative;}/*!sc*/
+data-styled.g45[id="sc-jcFiBM"]{content:"jIotxr,"}/*!sc*/
+.kXuYnm:hover>.sc-giYgZj{opacity:1;}/*!sc*/
+data-styled.g50[id="sc-cTAoCz"]{content:"kXuYnm,"}/*!sc*/
+.fuSywj{font-family:Courier,monospace;font-size:13px;white-space:pre;contain:content;overflow-x:auto;}/*!sc*/
+.fuSywj .redoc-json code>.collapser{display:none;pointer-events:none;}/*!sc*/
+.fuSywj .callback-function{color:gray;}/*!sc*/
+.fuSywj .collapser:after{content:'-';cursor:pointer;}/*!sc*/
+.fuSywj .collapsed>.collapser:after{content:'+';cursor:pointer;}/*!sc*/
+.fuSywj .ellipsis:after{content:' … ';}/*!sc*/
+.fuSywj .collapsible{margin-left:2em;}/*!sc*/
+.fuSywj .hoverable{padding-top:1px;padding-bottom:1px;padding-left:2px;padding-right:2px;border-radius:2px;}/*!sc*/
+.fuSywj .hovered{background-color:rgba(235, 238, 249, 1);}/*!sc*/
+.fuSywj .collapser{background-color:transparent;border:0;color:#fff;font-family:Courier,monospace;font-size:13px;padding-right:6px;padding-left:6px;padding-top:0;padding-bottom:0;display:flex;align-items:center;justify-content:center;width:15px;height:15px;position:absolute;top:4px;left:-1.5em;cursor:default;user-select:none;-webkit-user-select:none;padding:2px;}/*!sc*/
+.fuSywj .collapser:focus{outline-color:#fff;outline-style:dotted;outline-width:1px;}/*!sc*/
+.fuSywj ul{list-style-type:none;padding:0px;margin:0px 0px 0px 26px;}/*!sc*/
+.fuSywj li{position:relative;display:block;}/*!sc*/
+.fuSywj .hoverable{display:inline-block;}/*!sc*/
+.fuSywj .selected{outline-style:solid;outline-width:1px;outline-style:dotted;}/*!sc*/
+.fuSywj .collapsed>.collapsible{display:none;}/*!sc*/
+.fuSywj .ellipsis{display:none;}/*!sc*/
+.fuSywj .collapsed>.ellipsis{display:inherit;}/*!sc*/
+data-styled.g51[id="sc-jObTYW"]{content:"fuSywj,"}/*!sc*/
+.eoIpsO{padding:0.9em;background-color:rgba(38,50,56,0.4);margin:0 0 10px 0;display:block;font-family:Montserrat,sans-serif;font-size:0.929em;line-height:1.5em;}/*!sc*/
+data-styled.g52[id="sc-dPiIMO"]{content:"eoIpsO,"}/*!sc*/
+.cfMJLs{font-family:Montserrat,sans-serif;font-size:12px;position:absolute;z-index:1;top:-11px;left:12px;font-weight:600;color:rgba(255,255,255,0.7);}/*!sc*/
+data-styled.g53[id="sc-bBHFiX"]{content:"cfMJLs,"}/*!sc*/
+.bvzYLa{position:relative;}/*!sc*/
+data-styled.g54[id="sc-cNKpwA"]{content:"bvzYLa,"}/*!sc*/
+.dnfZlI{margin:0 0 10px 0;display:block;background-color:rgba(38,50,56,0.4);border:none;padding:0.9em 1.6em 0.9em 0.9em;box-shadow:none;}/*!sc*/
+.dnfZlI label{color:#ffffff;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:1em;text-transform:none;border:none;}/*!sc*/
+.dnfZlI:hover,.dnfZlI:focus-within{border:none;box-shadow:none;background-color:rgba(38,50,56,0.7);}/*!sc*/
+data-styled.g55[id="sc-AjlSJ"]{content:"dnfZlI,"}/*!sc*/
+.jWgrtg{margin-top:15px;}/*!sc*/
+data-styled.g57[id="sc-hUpbpP"]{content:"jWgrtg,"}/*!sc*/
+.WyObe.deprecated span.property-name{text-decoration:line-through;color:#707070;}/*!sc*/
+.WyObe button{background-color:transparent;border:0;outline:0;font-size:13px;font-family:Courier,monospace;cursor:pointer;padding:0;color:#333333;}/*!sc*/
+.WyObe button:focus{font-weight:600;}/*!sc*/
+.WyObe .sc-eggkz{height:1.1em;width:1.1em;}/*!sc*/
+.WyObe .sc-eggkz polygon{fill:#666;}/*!sc*/
+data-styled.g58[id="sc-jgrLDs"]{content:"WyObe,"}/*!sc*/
+.kfcLvW{vertical-align:middle;font-size:13px;line-height:20px;}/*!sc*/
+data-styled.g59[id="sc-gSQHZB"]{content:"kfcLvW,"}/*!sc*/
+.VdaGx{color:rgba(102,102,102,0.9);}/*!sc*/
+data-styled.g60[id="sc-lbhHsq"]{content:"VdaGx,"}/*!sc*/
+.iHaHZe{color:#666;}/*!sc*/
+data-styled.g61[id="sc-iNGDOz"]{content:"iHaHZe,"}/*!sc*/
+.kwhSjD{color:#666;word-break:break-word;}/*!sc*/
+data-styled.g62[id="sc-jeqZuJ"]{content:"kwhSjD,"}/*!sc*/
+.fHrDUA{color:#d41f1c;font-size:0.9em;font-weight:normal;margin-left:20px;line-height:1;}/*!sc*/
+data-styled.g63[id="sc-eJwVsk"]{content:"fHrDUA,"}/*!sc*/
+.fcjCOL{border-radius:2px;word-break:break-word;background-color:rgba(51,51,51,0.05);color:rgba(51,51,51,0.9);padding:0 5px;border:1px solid rgba(51,51,51,0.1);font-family:Courier,monospace;}/*!sc*/
+.sc-lcerzc+.sc-lcerzc{margin-left:0;}/*!sc*/
+data-styled.g67[id="sc-lcerzc"]{content:"fcjCOL,"}/*!sc*/
+.cpbvgY{margin-top:0;margin-bottom:0.5em;}/*!sc*/
+data-styled.g93[id="sc-ctqRxX"]{content:"cpbvgY,"}/*!sc*/
+.jhhQHs::before{content:'|';display:inline-block;opacity:0.5;width:15px;text-align:center;}/*!sc*/
+.jhhQHs:last-child::after{display:none;}/*!sc*/
+data-styled.g95[id="sc-brSyhJ"]{content:"jhhQHs,"}/*!sc*/
+.flpFfk{overflow:hidden;}/*!sc*/
+data-styled.g96[id="sc-gIDkwW"]{content:"flpFfk,"}/*!sc*/
+.iRGHJs{display:flex;flex-wrap:wrap;margin-left:-15px;}/*!sc*/
+data-styled.g97[id="sc-evcgTf"]{content:"iRGHJs,"}/*!sc*/
+.hBQqbp{width:9ex;display:inline-block;height:13px;line-height:13px;background-color:#333;border-radius:3px;background-repeat:no-repeat;background-position:6px 4px;font-size:7px;font-family:Verdana,sans-serif;color:white;text-transform:uppercase;text-align:center;font-weight:bold;vertical-align:middle;margin-right:6px;margin-top:2px;}/*!sc*/
+.hBQqbp.get{background-color:#2F8132;}/*!sc*/
+.hBQqbp.post{background-color:#186FAF;}/*!sc*/
+.hBQqbp.put{background-color:#95507c;}/*!sc*/
+.hBQqbp.options{background-color:#947014;}/*!sc*/
+.hBQqbp.patch{background-color:#bf581d;}/*!sc*/
+.hBQqbp.delete{background-color:#cc3333;}/*!sc*/
+.hBQqbp.basic{background-color:#707070;}/*!sc*/
+.hBQqbp.link{background-color:#07818F;}/*!sc*/
+.hBQqbp.head{background-color:#A23DAD;}/*!sc*/
+.hBQqbp.hook{background-color:#32329f;}/*!sc*/
+.hBQqbp.schema{background-color:#707070;}/*!sc*/
+data-styled.g101[id="sc-XxOMn"]{content:"hBQqbp,"}/*!sc*/
+.cDvNBV{margin:0;padding:0;}/*!sc*/
+.cDvNBV:first-child{padding-bottom:32px;}/*!sc*/
+.sc-ilfuVi .sc-ilfuVi{font-size:0.929em;}/*!sc*/
+.fmBIVE{margin:0;padding:0;display:none;}/*!sc*/
+.fmBIVE:first-child{padding-bottom:32px;}/*!sc*/
+.sc-ilfuVi .sc-ilfuVi{font-size:0.929em;}/*!sc*/
+data-styled.g102[id="sc-ilfuVi"]{content:"cDvNBV,fmBIVE,"}/*!sc*/
+.kUnzkJ{list-style:none inside none;overflow:hidden;text-overflow:ellipsis;padding:0;}/*!sc*/
+data-styled.g103[id="sc-uokuf"]{content:"kUnzkJ,"}/*!sc*/
+.fVFwKp{cursor:pointer;color:#333333;margin:0;padding:12.5px 20px;display:flex;justify-content:space-between;font-family:Montserrat,sans-serif;font-size:0.929em;text-transform:none;background-color:#fafafa;}/*!sc*/
+.fVFwKp:hover{color:#32329f;background-color:#e1e1e1;}/*!sc*/
+.fVFwKp .sc-eggkz{height:1.5em;width:1.5em;}/*!sc*/
+.fVFwKp .sc-eggkz polygon{fill:#333333;}/*!sc*/
+.hoBsFD{cursor:pointer;color:#333333;margin:0;padding:12.5px 20px;display:flex;justify-content:space-between;font-family:Montserrat,sans-serif;background-color:#fafafa;}/*!sc*/
+.hoBsFD:hover{color:#32329f;background-color:#ededed;}/*!sc*/
+.hoBsFD .sc-eggkz{height:1.5em;width:1.5em;}/*!sc*/
+.hoBsFD .sc-eggkz polygon{fill:#333333;}/*!sc*/
+data-styled.g104[id="sc-bilAXc"]{content:"fVFwKp,hoBsFD,"}/*!sc*/
+.eTOOjH{display:inline-block;vertical-align:middle;width:calc(100% - 38px);overflow:hidden;text-overflow:ellipsis;}/*!sc*/
+data-styled.g105[id="sc-eGPZUV"]{content:"eTOOjH,"}/*!sc*/
+.ibLDaI{font-size:0.8em;margin-top:10px;text-align:center;position:fixed;width:260px;bottom:0;background:#fafafa;}/*!sc*/
+.ibLDaI a,.ibLDaI a:visited,.ibLDaI a:hover{color:#333333!important;padding:5px 0;border-top:1px solid #e1e1e1;text-decoration:none;display:flex;align-items:center;justify-content:center;}/*!sc*/
+.ibLDaI img{width:15px;margin-right:5px;}/*!sc*/
+@media screen and (max-width: 50rem){.ibLDaI{width:100%;}}/*!sc*/
+data-styled.g106[id="sc-hAcEkO"]{content:"ibLDaI,"}/*!sc*/
+.cElpTj{cursor:pointer;position:relative;margin-bottom:5px;}/*!sc*/
+data-styled.g112[id="sc-fXErrr"]{content:"cElpTj,"}/*!sc*/
+.bwtbsK{font-family:Courier,monospace;margin-left:10px;flex:1;overflow-x:hidden;text-overflow:ellipsis;}/*!sc*/
+data-styled.g113[id="sc-FNYFi"]{content:"bwtbsK,"}/*!sc*/
+.ha-DFEV{outline:0;color:inherit;width:100%;text-align:left;cursor:pointer;padding:10px 30px 10px 20px;border-radius:4px 4px 0 0;background-color:#11171a;display:flex;white-space:nowrap;align-items:center;border:1px solid transparent;border-bottom:0;transition:border-color 0.25s ease;}/*!sc*/
+.ha-DFEV ..sc-FNYFi{color:#ffffff;}/*!sc*/
+.ha-DFEV:focus{box-shadow:inset 0 2px 2px rgba(0, 0, 0, 0.45),0 2px 0 rgba(128, 128, 128, 0.25);}/*!sc*/
+data-styled.g114[id="sc-jWUBOh"]{content:"ha-DFEV,"}/*!sc*/
+.eQMCLm{font-size:0.929em;line-height:20px;background-color:#186FAF;color:#ffffff;padding:3px 10px;text-transform:uppercase;font-family:Montserrat,sans-serif;margin:0;}/*!sc*/
+data-styled.g115[id="sc-eFejbY"]{content:"eQMCLm,"}/*!sc*/
+.kwmlAj{position:absolute;width:100%;z-index:100;background:#fafafa;color:#263238;box-sizing:border-box;box-shadow:0 0 6px rgba(0, 0, 0, 0.33);overflow:hidden;border-bottom-left-radius:4px;border-bottom-right-radius:4px;transition:all 0.25s ease;visibility:hidden;transform:translateY(-50%) scaleY(0);}/*!sc*/
+data-styled.g116[id="sc-fmBAGX"]{content:"kwmlAj,"}/*!sc*/
+.bQvhWS{padding:10px;}/*!sc*/
+data-styled.g117[id="sc-lkgRtK"]{content:"bQvhWS,"}/*!sc*/
+.fKzojN{padding:5px;border:1px solid #ccc;background:#fff;word-break:break-all;color:#32329f;}/*!sc*/
+.fKzojN >span{color:#333333;}/*!sc*/
+data-styled.g118[id="sc-jlRLdN"]{content:"fKzojN,"}/*!sc*/
+.bFRAqt{text-transform:lowercase;margin-left:0;line-height:1.5em;}/*!sc*/
+data-styled.g119[id="sc-dUbsrE"]{content:"bFRAqt,"}/*!sc*/
+.bSJJYM{display:block;border:0;width:100%;text-align:left;padding:10px;border-radius:2px;margin-bottom:4px;line-height:1.5em;cursor:pointer;color:#1d8127;background-color:rgba(29,129,39,0.07);}/*!sc*/
+.bSJJYM:focus{outline:auto #1d8127;}/*!sc*/
+.gXdrSY{display:block;border:0;width:100%;text-align:left;padding:10px;border-radius:2px;margin-bottom:4px;line-height:1.5em;cursor:pointer;color:#d41f1c;background-color:rgba(212,31,28,0.07);cursor:default;}/*!sc*/
+.gXdrSY:focus{outline:auto #d41f1c;}/*!sc*/
+.gXdrSY::before{content:"—";font-weight:bold;width:1.5em;text-align:center;display:inline-block;vertical-align:top;}/*!sc*/
+.gXdrSY:focus{outline:0;}/*!sc*/
+data-styled.g121[id="sc-cbTzWS"]{content:"bSJJYM,gXdrSY,"}/*!sc*/
+.esNchU{vertical-align:top;}/*!sc*/
+data-styled.g124[id="sc-fXeXnG"]{content:"esNchU,"}/*!sc*/
+.decPub{font-size:1.3em;padding:0.2em 0;margin:3em 0 1.1em;color:#333333;font-weight:normal;}/*!sc*/
+data-styled.g125[id="sc-fIotlj"]{content:"decPub,"}/*!sc*/
+.fpckeD{margin-bottom:30px;}/*!sc*/
+data-styled.g130[id="sc-iFMCWE"]{content:"fpckeD,"}/*!sc*/
+.kSIwEE{user-select:none;width:20px;height:20px;align-self:center;display:flex;flex-direction:column;color:#32329f;}/*!sc*/
+data-styled.g131[id="sc-iqVYUh"]{content:"kSIwEE,"}/*!sc*/
+.cQlOye{width:260px;background-color:#fafafa;overflow:hidden;display:flex;flex-direction:column;backface-visibility:hidden;height:100vh;position:sticky;position:-webkit-sticky;top:0;}/*!sc*/
+@media screen and (max-width: 50rem){.cQlOye{position:fixed;z-index:20;width:100%;background:#fafafa;display:none;}}/*!sc*/
+@media print{.cQlOye{display:none;}}/*!sc*/
+data-styled.g132[id="sc-eWfYbd"]{content:"cQlOye,"}/*!sc*/
+.cuXdtS{outline:none;user-select:none;background-color:#f2f2f2;color:#32329f;display:none;cursor:pointer;position:fixed;right:20px;z-index:100;border-radius:50%;box-shadow:0 0 20px rgba(0, 0, 0, 0.3);bottom:44px;width:60px;height:60px;padding:0 20px;}/*!sc*/
+@media screen and (max-width: 50rem){.cuXdtS{display:flex;}}/*!sc*/
+.cuXdtS svg{color:#0065FB;}/*!sc*/
+@media print{.cuXdtS{display:none;}}/*!sc*/
+data-styled.g133[id="sc-kTLoNQ"]{content:"cuXdtS,"}/*!sc*/
+.dhKiRr{font-family:Roboto,sans-serif;font-size:14px;font-weight:400;line-height:1.5em;color:#333333;display:flex;position:relative;text-align:left;-webkit-font-smoothing:antialiased;font-smoothing:antialiased;text-rendering:optimizeSpeed!important;tap-highlight-color:rgba(0, 0, 0, 0);text-size-adjust:100%;}/*!sc*/
+.dhKiRr *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(255, 255, 255, 0);}/*!sc*/
+data-styled.g134[id="sc-dwsoFP"]{content:"dhKiRr,"}/*!sc*/
+.jKDppt{z-index:1;position:relative;overflow:hidden;width:calc(100% - 260px);contain:layout;}/*!sc*/
+@media print,screen and (max-width: 50rem){.jKDppt{width:100%;}}/*!sc*/
+data-styled.g135[id="sc-jtXFsC"]{content:"jKDppt,"}/*!sc*/
+.erAVi{background:#263238;position:absolute;top:0;bottom:0;right:0;width:calc((100% - 260px) * 0.4);}/*!sc*/
+@media print,screen and (max-width: 75rem){.erAVi{display:none;}}/*!sc*/
+data-styled.g136[id="sc-eldhqJ"]{content:"erAVi,"}/*!sc*/
+.hciFNy{padding:5px 0;}/*!sc*/
+data-styled.g137[id="sc-kiIydw"]{content:"hciFNy,"}/*!sc*/
+.fDfgqH{width:calc(100% - 40px);box-sizing:border-box;margin:0 20px;padding:5px 10px 5px 20px;border:0;border-bottom:1px solid #e1e1e1;font-family:Roboto,sans-serif;font-weight:bold;font-size:13px;color:#333333;background-color:transparent;outline:none;}/*!sc*/
+data-styled.g138[id="sc-cLpxVv"]{content:"fDfgqH,"}/*!sc*/
+.hclnbu{position:absolute;left:20px;height:1.8em;width:0.9em;}/*!sc*/
+.hclnbu path{fill:#333333;}/*!sc*/
+data-styled.g139[id="sc-iIUOIi"]{content:"hclnbu,"}/*!sc*/
+</style>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700" rel="stylesheet">
+</head>
+
+<body>
+  
+      <div id="redoc"><div class="sc-dwsoFP dhKiRr redoc-wrap"><div class="sc-eWfYbd cQlOye menu-content" style="top:0px;height:calc(100vh - 0px)"><div role="search" class="sc-kiIydw hciFNy"><svg class="sc-iIUOIi hclnbu search-icon" version="1.1" viewBox="0 0 1000 1000" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M968.2,849.4L667.3,549c83.9-136.5,66.7-317.4-51.7-435.6C477.1-25,252.5-25,113.9,113.4c-138.5,138.3-138.5,362.6,0,501C219.2,730.1,413.2,743,547.6,666.5l301.9,301.4c43.6,43.6,76.9,14.9,104.2-12.4C981,928.3,1011.8,893,968.2,849.4z M524.5,522c-88.9,88.7-233,88.7-321.8,0c-88.9-88.7-88.9-232.6,0-321.3c88.9-88.7,233-88.7,321.8,0C613.4,289.4,613.4,433.3,524.5,522z"></path></svg><input placeholder="Search..." aria-label="Search" type="text" class="sc-cLpxVv fDfgqH search-input" value=""/></div><div class="sc-kLwfci dUzxWi scrollbar-container undefined"><ul role="menu" class="sc-ilfuVi cDvNBV"><li tabindex="0" depth="1" data-item-id="tag/Pedidos-(SAAS)" role="menuitem" aria-label="Pedidos (SAAS)" aria-expanded="false" class="sc-uokuf kUnzkJ"><label class="sc-bilAXc fVFwKp -depth1"><span width="calc(100% - 38px)" title="Pedidos (SAAS)" class="sc-eGPZUV eTOOjH">Pedidos (SAAS)</span><svg class="sc-eggkz enbFWE" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></label><ul class="sc-ilfuVi fmBIVE"><li tabindex="0" depth="2" data-item-id="tag/Pedidos-(SAAS)/operation/createSaasOrder" role="menuitem" aria-label="Criar pedido com auto-atribuição de vistoriador (SAAS)" aria-expanded="false" class="sc-uokuf kUnzkJ"><label class="sc-bilAXc hoBsFD -depth2"><span type="post" class="sc-XxOMn hBQqbp operation-type post">post</span><span tabindex="0" width="calc(100% - 38px)" class="sc-eGPZUV eTOOjH">Criar pedido com auto-atribuição de vistoriador (SAAS)</span></label></li></ul></li></ul><div class="sc-hAcEkO ibLDaI"><a target="_blank" rel="noopener noreferrer" href="https://redocly.com/redoc/">API docs by Redocly</a></div></div></div><div class="sc-kTLoNQ cuXdtS"><div class="sc-iqVYUh kSIwEE"><svg class="" style="transform:translate(2px, -4px) rotate(180deg);transition:transform 0.2s ease" viewBox="0 0 926.23699 573.74994" version="1.1" x="0px" y="0px" width="15" height="15"><g transform="translate(904.92214,-879.1482)"><path d="
+          m -673.67664,1221.6502 -231.2455,-231.24803 55.6165,
+          -55.627 c 30.5891,-30.59485 56.1806,-55.627 56.8701,-55.627 0.6894,
+          0 79.8637,78.60862 175.9427,174.68583 l 174.6892,174.6858 174.6892,
+          -174.6858 c 96.079,-96.07721 175.253196,-174.68583 175.942696,
+          -174.68583 0.6895,0 26.281,25.03215 56.8701,
+          55.627 l 55.6165,55.627 -231.245496,231.24803 c -127.185,127.1864
+          -231.5279,231.248 -231.873,231.248 -0.3451,0 -104.688,
+          -104.0616 -231.873,-231.248 z
+        " fill="currentColor"></path></g></svg><svg class="" style="transform:translate(2px, 4px);transition:transform 0.2s ease" viewBox="0 0 926.23699 573.74994" version="1.1" x="0px" y="0px" width="15" height="15"><g transform="translate(904.92214,-879.1482)"><path d="
+          m -673.67664,1221.6502 -231.2455,-231.24803 55.6165,
+          -55.627 c 30.5891,-30.59485 56.1806,-55.627 56.8701,-55.627 0.6894,
+          0 79.8637,78.60862 175.9427,174.68583 l 174.6892,174.6858 174.6892,
+          -174.6858 c 96.079,-96.07721 175.253196,-174.68583 175.942696,
+          -174.68583 0.6895,0 26.281,25.03215 56.8701,
+          55.627 l 55.6165,55.627 -231.245496,231.24803 c -127.185,127.1864
+          -231.5279,231.248 -231.873,231.248 -0.3451,0 -104.688,
+          -104.0616 -231.873,-231.248 z
+        " fill="currentColor"></path></g></svg></div></div><div class="sc-jtXFsC jKDppt api-content"><div class="sc-eCIkAO jVjTxq"><div class="sc-iCfNyT gBxmSK"><div class="sc-hKwBjT gVqSrK api-info"><h1 class="sc-furwPO sc-ctqRxX dJDVAu cpbvgY">Rede Vistorias ERP API — Guia SAAS<!-- --> <span>(<!-- -->1.33-saas<!-- -->)</span></h1><p>Download OpenAPI specification<!-- -->:</p><div class="sc-iJKPHa sc-cCcVtu cJMweq dfyrVQ"><div class="sc-gIDkwW flpFfk"><div class="sc-evcgTf iRGHJs"><span class="sc-brSyhJ jhhQHs">E-mail<!-- -->:<!-- --> <a href="mailto:integracao@redevistorias.com.br">integracao@redevistorias.com.br</a></span> <!-- --> <span class="sc-brSyhJ jhhQHs">License:<!-- --> <a href="http://www.apache.org/licenses/LICENSE-2.0.html">Apache 2.0</a></span> </div></div></div><div data-role="redoc-summary" html="" class="sc-iJKPHa sc-cCcVtu cJMweq dfyrVQ"></div><div data-role="redoc-description" html="&lt;p&gt;Documentação complementar da API da Rede Vistorias destinada &lt;strong&gt;exclusivamente a unidades do tipo SAAS&lt;/strong&gt; para habilitar o &lt;strong&gt;auto-aceite&lt;/strong&gt; e a &lt;strong&gt;auto-atribuição de vistoriador&lt;/strong&gt; na criação de pedidos.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Para a documentação completa de todos os endpoints da API (autenticação, upload, webhooks, listagem e demais tipos de pedido), acesse a &lt;a href=&quot;../latest&quot;&gt;Documentação Padrão da API&lt;/a&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;como-funciona-o-fluxo-saas&quot;&gt;Como funciona o fluxo SAAS&lt;/h3&gt;
+&lt;p&gt;Quando um pedido é criado via &lt;code&gt;POST /orders&lt;/code&gt; para uma unidade executora do tipo &lt;strong&gt;SAAS&lt;/strong&gt; e o payload informa o objeto &lt;code&gt;inspector&lt;/code&gt; na raiz da requisição:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;O pedido é &lt;strong&gt;aceito automaticamente&lt;/strong&gt; (&lt;code&gt;ACCEPTED&lt;/code&gt;), sem necessidade de aprovação manual no painel.&lt;/li&gt;
+&lt;li&gt;A plataforma busca o &lt;strong&gt;vistoriador ativo&lt;/strong&gt; pertencente à unidade executora (&lt;code&gt;details.franchisee_id&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;O pedido é &lt;strong&gt;agendado e atribuído automaticamente&lt;/strong&gt; (&lt;code&gt;ASSIGNED&lt;/code&gt;) seguindo as regras de vistoria acompanhada ou data de liberação (&lt;code&gt;details.allowed_at_date&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Caso a unidade executora &lt;strong&gt;não&lt;/strong&gt; seja do tipo SAAS, o campo &lt;code&gt;inspector&lt;/code&gt; é ignorado silenciosamente e o pedido segue o fluxo padrão.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h3 id=&quot;regras-de-busca-do-vistoriador-inspector&quot;&gt;Regras de Busca do Vistoriador (&lt;code&gt;inspector&lt;/code&gt;)&lt;/h3&gt;
+&lt;p&gt;A busca considera apenas vistoriadores ativos da unidade executora na seguinte ordem de prioridade:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;inspector.document&lt;/code&gt;&lt;/strong&gt;: comparação por CPF/documento (ignorando pontuação).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;inspector.email&lt;/code&gt;&lt;/strong&gt;: comparação exata (case-insensitive).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;inspector.name&lt;/code&gt;&lt;/strong&gt;: correspondência tolerante a acentos, maiúsculas/minúsculas e espaços extras:&lt;ul&gt;
+&lt;li&gt;Primeiro tenta match exato normalizado;&lt;/li&gt;
+&lt;li&gt;Se não encontrar, tenta match por tokens contidos (ex.: &lt;code&gt;&amp;quot;Joao Silva&amp;quot;&lt;/code&gt; encontra &lt;code&gt;&amp;quot;João Carlos da Silva&amp;quot;&lt;/code&gt;), desde que haja apenas &lt;strong&gt;1&lt;/strong&gt; candidato compatível.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h3 id=&quot;regras-de-agendamento-automático&quot;&gt;Regras de Agendamento Automático&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th align=&quot;left&quot;&gt;Cenário&lt;/th&gt;
+&lt;th align=&quot;left&quot;&gt;Data&lt;/th&gt;
+&lt;th align=&quot;left&quot;&gt;Horário (duração 1h)&lt;/th&gt;
+&lt;th align=&quot;left&quot;&gt;&lt;code&gt;flextime&lt;/code&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;strong&gt;Vistoria acompanhada&lt;/strong&gt; (&lt;code&gt;accompanied_inspection.is_accompanied = true&lt;/code&gt; e &lt;code&gt;schedule_date&lt;/code&gt; válido)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Data do &lt;code&gt;schedule_date&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Horário do &lt;code&gt;schedule_date&lt;/code&gt; até &lt;code&gt;+1h&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;false&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;strong&gt;Não acompanhada com &lt;code&gt;allowed_at_date&lt;/code&gt;&lt;/strong&gt; (horário explícito ≠ &lt;code&gt;00:00&lt;/code&gt;)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Data do &lt;code&gt;allowed_at_date&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Horário do &lt;code&gt;allowed_at_date&lt;/code&gt; até &lt;code&gt;+1h&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;true&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;strong&gt;Não acompanhada com &lt;code&gt;allowed_at_date&lt;/code&gt;&lt;/strong&gt; (sem horário ou &lt;code&gt;00:00:00&lt;/code&gt;)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Data do &lt;code&gt;allowed_at_date&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;1º slot livre de 1h entre &lt;code&gt;08:00&lt;/code&gt; e &lt;code&gt;18:00&lt;/code&gt; (considera agenda e indisponibilidades; fallback &lt;code&gt;08:00–09:00&lt;/code&gt;)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;true&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;strong&gt;Não acompanhada sem &lt;code&gt;allowed_at_date&lt;/code&gt;&lt;/strong&gt; (ou data no passado)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Próximo dia útil (seg–sex)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;1º slot livre de 1h entre &lt;code&gt;08:00&lt;/code&gt; e &lt;code&gt;18:00&lt;/code&gt; (considera agenda e indisponibilidades; fallback &lt;code&gt;08:00–09:00&lt;/code&gt;)&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;true&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;hr&gt;
+&lt;h3 id=&quot;tratamento-de-falhas-na-atribuição-warning&quot;&gt;Tratamento de Falhas na Atribuição (&lt;code&gt;warning&lt;/code&gt;)&lt;/h3&gt;
+&lt;p&gt;O pedido &lt;strong&gt;nunca falha&lt;/strong&gt; por problemas ao localizar ou atribuir o vistoriador. Se o aceite automático ocorrer mas não for possível atribuir, o pedido permanece &lt;code&gt;ACCEPTED&lt;/code&gt; para atribuição manual e a resposta inclui o objeto &lt;code&gt;warning&lt;/code&gt;:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th align=&quot;left&quot;&gt;Código&lt;/th&gt;
+&lt;th align=&quot;left&quot;&gt;Motivo&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;INSPECTOR_NOT_FOUND&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Nenhum vistoriador ativo encontrado na unidade SAAS para os critérios informados.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;INSPECTOR_AMBIGUOUS&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Mais de um vistoriador ativo compatível com o critério informado (envie &lt;code&gt;document&lt;/code&gt; ou &lt;code&gt;email&lt;/code&gt; para desambiguar).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;INSPECTOR_DEVICE_NOT_CONNECTED&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;O vistoriador encontrado ainda não possui dispositivo conectado no aplicativo.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;left&quot;&gt;&lt;code&gt;AUTO_ASSIGN_FAILED&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;Erro interno inesperado ao tentar atribuir; o pedido permanece aceito para agendamento manual.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;hr&gt;
+&lt;h3 id=&quot;webhooks-orderaccepted-e-inspectionassigned&quot;&gt;Webhooks (&lt;code&gt;order.accepted&lt;/code&gt; e &lt;code&gt;inspection.assigned&lt;/code&gt;)&lt;/h3&gt;
+&lt;p&gt;Após a resposta da criação do pedido, os webhooks são disparados de forma assíncrona na seguinte ordem:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;order.accepted&lt;/code&gt;&lt;/strong&gt; (&lt;code&gt;status: &amp;quot;ACCEPTED&amp;quot;&lt;/code&gt;): enviado imediatamente após a resposta da requisição.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;inspection.assigned&lt;/code&gt;&lt;/strong&gt; (&lt;code&gt;status: &amp;quot;ASSIGNED&amp;quot;&lt;/code&gt;): enviado em seguida quando a auto-atribuição é concluída, com um pequeno atraso intencional (~1 segundo) para garantir o recebimento após o &lt;code&gt;order.accepted&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Importante:&lt;/strong&gt; Por serem processados de forma assíncrona em fila, os webhooks podem chegar com algum atraso em relação à resposta síncrona do &lt;code&gt;POST /orders&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+" class="sc-iJKPHa sc-cCcVtu cJMweq dfyrVQ"><p>Documentação complementar da API da Rede Vistorias destinada <strong>exclusivamente a unidades do tipo SAAS</strong> para habilitar o <strong>auto-aceite</strong> e a <strong>auto-atribuição de vistoriador</strong> na criação de pedidos.</p>
+<blockquote>
+<p>Para a documentação completa de todos os endpoints da API (autenticação, upload, webhooks, listagem e demais tipos de pedido), acesse a <a href="../latest">Documentação Padrão da API</a>.</p>
+</blockquote>
+<h3 id="como-funciona-o-fluxo-saas">Como funciona o fluxo SAAS</h3>
+<p>Quando um pedido é criado via <code>POST /orders</code> para uma unidade executora do tipo <strong>SAAS</strong> e o payload informa o objeto <code>inspector</code> na raiz da requisição:</p>
+<ol>
+<li>O pedido é <strong>aceito automaticamente</strong> (<code>ACCEPTED</code>), sem necessidade de aprovação manual no painel.</li>
+<li>A plataforma busca o <strong>vistoriador ativo</strong> pertencente à unidade executora (<code>details.franchisee_id</code>).</li>
+<li>O pedido é <strong>agendado e atribuído automaticamente</strong> (<code>ASSIGNED</code>) seguindo as regras de vistoria acompanhada ou data de liberação (<code>details.allowed_at_date</code>).</li>
+<li>Caso a unidade executora <strong>não</strong> seja do tipo SAAS, o campo <code>inspector</code> é ignorado silenciosamente e o pedido segue o fluxo padrão.</li>
+</ol>
+<hr>
+<h3 id="regras-de-busca-do-vistoriador-inspector">Regras de Busca do Vistoriador (<code>inspector</code>)</h3>
+<p>A busca considera apenas vistoriadores ativos da unidade executora na seguinte ordem de prioridade:</p>
+<ol>
+<li><strong><code>inspector.document</code></strong>: comparação por CPF/documento (ignorando pontuação).</li>
+<li><strong><code>inspector.email</code></strong>: comparação exata (case-insensitive).</li>
+<li><strong><code>inspector.name</code></strong>: correspondência tolerante a acentos, maiúsculas/minúsculas e espaços extras:<ul>
+<li>Primeiro tenta match exato normalizado;</li>
+<li>Se não encontrar, tenta match por tokens contidos (ex.: <code>&quot;Joao Silva&quot;</code> encontra <code>&quot;João Carlos da Silva&quot;</code>), desde que haja apenas <strong>1</strong> candidato compatível.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="regras-de-agendamento-automático">Regras de Agendamento Automático</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Cenário</th>
+<th align="left">Data</th>
+<th align="left">Horário (duração 1h)</th>
+<th align="left"><code>flextime</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Vistoria acompanhada</strong> (<code>accompanied_inspection.is_accompanied = true</code> e <code>schedule_date</code> válido)</td>
+<td align="left">Data do <code>schedule_date</code></td>
+<td align="left">Horário do <code>schedule_date</code> até <code>+1h</code></td>
+<td align="left"><code>false</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Não acompanhada com <code>allowed_at_date</code></strong> (horário explícito ≠ <code>00:00</code>)</td>
+<td align="left">Data do <code>allowed_at_date</code></td>
+<td align="left">Horário do <code>allowed_at_date</code> até <code>+1h</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Não acompanhada com <code>allowed_at_date</code></strong> (sem horário ou <code>00:00:00</code>)</td>
+<td align="left">Data do <code>allowed_at_date</code></td>
+<td align="left">1º slot livre de 1h entre <code>08:00</code> e <code>18:00</code> (considera agenda e indisponibilidades; fallback <code>08:00–09:00</code>)</td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Não acompanhada sem <code>allowed_at_date</code></strong> (ou data no passado)</td>
+<td align="left">Próximo dia útil (seg–sex)</td>
+<td align="left">1º slot livre de 1h entre <code>08:00</code> e <code>18:00</code> (considera agenda e indisponibilidades; fallback <code>08:00–09:00</code>)</td>
+<td align="left"><code>true</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="tratamento-de-falhas-na-atribuição-warning">Tratamento de Falhas na Atribuição (<code>warning</code>)</h3>
+<p>O pedido <strong>nunca falha</strong> por problemas ao localizar ou atribuir o vistoriador. Se o aceite automático ocorrer mas não for possível atribuir, o pedido permanece <code>ACCEPTED</code> para atribuição manual e a resposta inclui o objeto <code>warning</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Código</th>
+<th align="left">Motivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>INSPECTOR_NOT_FOUND</code></td>
+<td align="left">Nenhum vistoriador ativo encontrado na unidade SAAS para os critérios informados.</td>
+</tr>
+<tr>
+<td align="left"><code>INSPECTOR_AMBIGUOUS</code></td>
+<td align="left">Mais de um vistoriador ativo compatível com o critério informado (envie <code>document</code> ou <code>email</code> para desambiguar).</td>
+</tr>
+<tr>
+<td align="left"><code>INSPECTOR_DEVICE_NOT_CONNECTED</code></td>
+<td align="left">O vistoriador encontrado ainda não possui dispositivo conectado no aplicativo.</td>
+</tr>
+<tr>
+<td align="left"><code>AUTO_ASSIGN_FAILED</code></td>
+<td align="left">Erro interno inesperado ao tentar atribuir; o pedido permanece aceito para agendamento manual.</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="webhooks-orderaccepted-e-inspectionassigned">Webhooks (<code>order.accepted</code> e <code>inspection.assigned</code>)</h3>
+<p>Após a resposta da criação do pedido, os webhooks são disparados de forma assíncrona na seguinte ordem:</p>
+<ol>
+<li><strong><code>order.accepted</code></strong> (<code>status: &quot;ACCEPTED&quot;</code>): enviado imediatamente após a resposta da requisição.</li>
+<li><strong><code>inspection.assigned</code></strong> (<code>status: &quot;ASSIGNED&quot;</code>): enviado em seguida quando a auto-atribuição é concluída, com um pequeno atraso intencional (~1 segundo) para garantir o recebimento após o <code>order.accepted</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Importante:</strong> Por serem processados de forma assíncrona em fila, os webhooks podem chegar com algum atraso em relação à resposta síncrona do <code>POST /orders</code>.</p>
+</blockquote>
+</div></div></div></div><div id="tag/Pedidos-(SAAS)" data-section-id="tag/Pedidos-(SAAS)" class="sc-eCIkAO jVjTxq"><div class="sc-iCfNyT gBxmSK"><div class="sc-hKwBjT gVqSrK"><h2 class="sc-pVUti chDmIx"><a class="sc-crHjOq bVILEW" href="#tag/Pedidos-(SAAS)" aria-label="tag/Pedidos-(SAAS)"></a>Pedidos (SAAS)</h2></div></div><div class="sc-hKwBjT gOILhW"><div class="sc-iJKPHa sc-cCcVtu cJMweq dfyrVQ redoc-markdown " html="&lt;p&gt;Criação de pedidos com auto-aceite e auto-atribuição de vistoriador para franquias do tipo SAAS.&lt;/p&gt;
+"><p>Criação de pedidos com auto-aceite e auto-atribuição de vistoriador para franquias do tipo SAAS.</p>
+</div></div></div><div id="tag/Pedidos-(SAAS)/operation/createSaasOrder" data-section-id="tag/Pedidos-(SAAS)/operation/createSaasOrder" class="sc-eCIkAO fwcblJ"><div data-section-id="operation/createSaasOrder" id="operation/createSaasOrder" class="sc-iCfNyT gBxmSK"><div class="sc-hKwBjT gVqSrK"><h2 class="sc-pVUti chDmIx"><a class="sc-crHjOq bVILEW" href="#tag/Pedidos-(SAAS)/operation/createSaasOrder" aria-label="tag/Pedidos-(SAAS)/operation/createSaasOrder"></a>Criar pedido com auto-atribuição de vistoriador (SAAS)<!-- --> </h2><div class="sc-iFMCWE fpckeD"><div html="&lt;p&gt;Cria um novo pedido de vistoria direcionado a uma unidade SAAS (&lt;code&gt;details.franchisee_id&lt;/code&gt;) com o objeto opcional &lt;code&gt;inspector&lt;/code&gt; na raiz do payload.&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu cJMweq dfyrVQ"><p>Cria um novo pedido de vistoria direcionado a uma unidade SAAS (<code>details.franchisee_id</code>) com o objeto opcional <code>inspector</code> na raiz do payload.</p>
+</div></div><div><h5 class="sc-iqsgXZ DLudH">header<!-- --> Parameters</h5><table class="sc-hGPAwl hVPLuE"><tbody><tr class="last "><td kind="field" title="Authorization" class="sc-hBUSYK sc-fFelbd dNdvDo ieQgBm"><span class="sc-ieedpP gBKsqD"></span><span class="property-name">Authorization</span><div class="sc-gSQHZB sc-eJwVsk kfcLvW fHrDUA">required</div></td><td class="sc-bkkgYE bFOtZh"><div><div><span class="sc-gSQHZB sc-lbhHsq kfcLvW VdaGx"></span><span class="sc-gSQHZB sc-iNGDOz kfcLvW iHaHZe">string</span></div> <div><span class="sc-gSQHZB kfcLvW"> <!-- -->Example:<!-- --> </span> <span class="sc-gSQHZB sc-lcerzc kfcLvW fcjCOL">Bearer eyJ0eXAiOiJKV1QiL...</span></div><div><div html="" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"></div></div></div></td></tr></tbody></table></div><h5 class="sc-iqsgXZ DLudH">Request Body schema: <span class="sc-gWWZvT kNPqqp">application/json</span><div class="sc-gSQHZB sc-eJwVsk sc-dUbsrE kfcLvW fHrDUA bFRAqt">required</div></h5><div html="" class="sc-iJKPHa sc-cCcVtu cJMweq dfyrVQ"></div><table class="sc-hGPAwl hVPLuE"><tbody><tr class=""><td class="sc-hBUSYK sc-fFelbd sc-jgrLDs dNdvDo ieQgBm WyObe" kind="field" title="details"><span class="sc-ieedpP gBKsqD"></span><button aria-label="expand details"><span class="property-name">details</span><svg class="sc-eggkz gSzOLk" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button><div class="sc-gSQHZB sc-eJwVsk kfcLvW fHrDUA">required</div></td><td class="sc-bkkgYE bFOtZh"><div><div><span class="sc-gSQHZB sc-lbhHsq kfcLvW VdaGx"></span><span class="sc-gSQHZB sc-iNGDOz kfcLvW iHaHZe">object</span><span class="sc-gSQHZB sc-jeqZuJ kfcLvW kwhSjD"> (<!-- -->Details<!-- -->) </span></div> <div><div html="" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"></div></div></div></td></tr><tr class=""><td class="sc-hBUSYK sc-fFelbd sc-jgrLDs dNdvDo ieQgBm WyObe" kind="field" title="address"><span class="sc-ieedpP gBKsqD"></span><button aria-label="expand address"><span class="property-name">address</span><svg class="sc-eggkz gSzOLk" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button><div class="sc-gSQHZB sc-eJwVsk kfcLvW fHrDUA">required</div></td><td class="sc-bkkgYE bFOtZh"><div><div><span class="sc-gSQHZB sc-lbhHsq kfcLvW VdaGx"></span><span class="sc-gSQHZB sc-iNGDOz kfcLvW iHaHZe">object</span><span class="sc-gSQHZB sc-jeqZuJ kfcLvW kwhSjD"> (<!-- -->Address<!-- -->) </span></div> <div><div html="" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"></div></div></div></td></tr><tr class=""><td class="sc-hBUSYK sc-fFelbd sc-jgrLDs dNdvDo ieQgBm WyObe" kind="field" title="accompanied_inspection"><span class="sc-ieedpP gBKsqD"></span><button aria-label="expand accompanied_inspection"><span class="property-name">accompanied_inspection</span><svg class="sc-eggkz gSzOLk" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button></td><td class="sc-bkkgYE bFOtZh"><div><div><span class="sc-gSQHZB sc-lbhHsq kfcLvW VdaGx"></span><span class="sc-gSQHZB sc-iNGDOz kfcLvW iHaHZe">object</span><span class="sc-gSQHZB sc-jeqZuJ kfcLvW kwhSjD"> (<!-- -->AccompaniedInspection<!-- -->) </span></div> <div><div html="" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"></div></div></div></td></tr><tr class="last "><td class="sc-hBUSYK sc-fFelbd sc-jgrLDs dNdvDo ieQgBm WyObe" kind="field" title="inspector"><span class="sc-ieedpP gBKsqD"></span><button aria-label="expand inspector"><span class="property-name">inspector</span><svg class="sc-eggkz gSzOLk" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button></td><td class="sc-bkkgYE bFOtZh"><div><div><span class="sc-gSQHZB sc-lbhHsq kfcLvW VdaGx"></span><span class="sc-gSQHZB sc-iNGDOz kfcLvW iHaHZe">object or null</span><span class="sc-gSQHZB sc-jeqZuJ kfcLvW kwhSjD"> (<!-- -->Inspector<!-- -->) </span></div> <div><div html="&lt;p&gt;Critérios para busca e auto-atribuição de vistoriador ativo na unidade SAAS. Ao menos um campo deve ser informado.&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"><p>Critérios para busca e auto-atribuição de vistoriador ativo na unidade SAAS. Ao menos um campo deve ser informado.</p>
+</div></div></div></td></tr></tbody></table><div><h3 class="sc-fIotlj decPub">Responses</h3><div><button class="sc-cbTzWS bSJJYM"><svg class="sc-eggkz ixKnVW" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg><strong class="sc-fXeXnG esNchU">200<!-- --> </strong><div html="&lt;p&gt;Pedido criado com sucesso (com ou sem warning na auto-atribuição)&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu sc-cidDfp cJMweq tnexS hsJTWw"><p>Pedido criado com sucesso (com ou sem warning na auto-atribuição)</p>
+</div></button></div><div><button class="sc-cbTzWS gXdrSY" disabled=""><strong class="sc-fXeXnG esNchU">400<!-- --> </strong><div html="&lt;p&gt;Payload inválido&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu sc-cidDfp cJMweq tnexS hsJTWw"><p>Payload inválido</p>
+</div></button></div><div><button class="sc-cbTzWS gXdrSY" disabled=""><strong class="sc-fXeXnG esNchU">401<!-- --> </strong><div html="&lt;p&gt;Não autorizado&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu sc-cidDfp cJMweq tnexS hsJTWw"><p>Não autorizado</p>
+</div></button></div></div></div><div class="sc-jRQBiJ sc-gKckzE eMcwSW hCcvSb"><div class="sc-fXErrr cElpTj"><button class="sc-jWUBOh ha-DFEV"><span type="post" class="sc-eFejbY eQMCLm http-verb post">post</span><span class="sc-FNYFi bwtbsK">/orders</span><svg class="sc-eggkz dSdygy" style="margin-right:-25px" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button><div aria-hidden="true" class="sc-fmBAGX kwmlAj"><div class="sc-lkgRtK bQvhWS"><div html="&lt;p&gt;Sandbox&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"><p>Sandbox</p>
+</div><div tabindex="0" role="button"><div class="sc-jlRLdN fKzojN"><span>https://api.sandbox.redevistorias.com.br/erp</span>/orders</div></div></div><div class="sc-lkgRtK bQvhWS"><div html="&lt;p&gt;Produção&lt;/p&gt;
+" class="sc-iJKPHa sc-cCcVtu cJMweq eghoXK"><p>Produção</p>
+</div><div tabindex="0" role="button"><div class="sc-jlRLdN fKzojN"><span>https://api.redevistorias.com.br/erp</span>/orders</div></div></div></div></div><div><h3 class="sc-kDTkBQ eLZTZJ"> <!-- -->Request samples<!-- --> </h3><div class="sc-cxpUrY eYSiUI" data-rttabs="true"><ul class="react-tabs__tab-list" role="tablist"><li class="react-tabs__tab react-tabs__tab--selected" role="tab" id="tab_R_2aeq_0" aria-selected="true" aria-disabled="false" aria-controls="panel_R_2aeq_0" tabindex="0" data-rttab="true">Payload</li></ul><div class="react-tabs__tab-panel react-tabs__tab-panel--selected" role="tabpanel" id="panel_R_2aeq_0" aria-labelledby="tab_R_2aeq_0"><div><div class="sc-cNKpwA bvzYLa"><span class="sc-bBHFiX cfMJLs">Content type</span><div class="sc-dPiIMO eoIpsO">application/json</div></div><div class="sc-hUpbpP jWgrtg"><div class="sc-cNKpwA bvzYLa"><span class="sc-bBHFiX cfMJLs">Example</span><div class="sc-jJoSXA sc-AjlSJ ifPiq dnfZlI"><svg class="sc-ikJwur jhBcp" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg><select class="dropdown-select"><option value="Não acompanhada com allowed_at_date" selected="">Não acompanhada com allowed_at_date</option><option value="Vistoria acompanhada com document e email">Vistoria acompanhada com document e email</option></select><label>Não acompanhada com allowed_at_date</label></div></div><div><div class="sc-cTAoCz kXuYnm"><div class="sc-giYgZj gwYevq"><button><div class="sc-jcFiBM jIotxr">Copy</div></button><button> Expand all </button><button> Collapse all </button></div><div tabindex="0" class="sc-iJKPHa cJMweq sc-jObTYW fuSywj"><div class="redoc-json"><code><button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable "><span class="property token string">"details"</span>: <button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable collapsed"><span class="property token string">"building_id"</span>: <span class="token string">&quot;AP-402&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"building_type"</span>: <span class="token string">&quot;Apartamento&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"area"</span>: <span class="token number">72.5</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"inspection_type"</span>: <span class="token string">&quot;entrada&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"furnished"</span>: <span class="token string">&quot;unfurnished&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"franchisee_id"</span>: <span class="token number">374</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"allowed_at_date"</span>: <span class="token string">&quot;2026-12-10 14:00:00&quot;</span></div></li></ul><span class="token punctuation">}</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"address"</span>: <button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable collapsed"><span class="property token string">"street"</span>: <span class="token string">&quot;Rua das Flores&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"number"</span>: <span class="token string">&quot;120&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"neighborhood"</span>: <span class="token string">&quot;Centro&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"city"</span>: <span class="token string">&quot;Porto Alegre&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"state"</span>: <span class="token string">&quot;RS&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"zipcode"</span>: <span class="token string">&quot;90000-000&quot;</span></div></li></ul><span class="token punctuation">}</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"inspector"</span>: <button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable collapsed"><span class="property token string">"name"</span>: <span class="token string">&quot;Joao Silva&quot;</span></div></li></ul><span class="token punctuation">}</span></div></li></ul><span class="token punctuation">}</span></code></div></div></div></div></div></div></div></div></div><div><h3 class="sc-kDTkBQ eLZTZJ"> <!-- -->Response samples<!-- --> </h3><div class="sc-cxpUrY eYSiUI" data-rttabs="true"><ul class="react-tabs__tab-list" role="tablist"><li class="tab-success react-tabs__tab--selected" role="tab" id="tab_R_2eeq_0" aria-selected="true" aria-disabled="false" aria-controls="panel_R_2eeq_0" tabindex="0" data-rttab="true">200</li></ul><div class="react-tabs__tab-panel react-tabs__tab-panel--selected" role="tabpanel" id="panel_R_2eeq_0" aria-labelledby="tab_R_2eeq_0"><div><div class="sc-cNKpwA bvzYLa"><span class="sc-bBHFiX cfMJLs">Content type</span><div class="sc-dPiIMO eoIpsO">application/json</div></div><div class="sc-hUpbpP jWgrtg"><div class="sc-cNKpwA bvzYLa"><span class="sc-bBHFiX cfMJLs">Example</span><div class="sc-jJoSXA sc-AjlSJ ifPiq dnfZlI"><svg class="sc-ikJwur jhBcp" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg><select class="dropdown-select"><option value="Auto-aceito e atribuído com sucesso" selected="">Auto-aceito e atribuído com sucesso</option><option value="Auto-aceito, mas sem atribuição (com warning)">Auto-aceito, mas sem atribuição (com warning)</option></select><label>Auto-aceito e atribuído com sucesso</label></div></div><div><div class="sc-cTAoCz kXuYnm"><div class="sc-giYgZj gwYevq"><button><div class="sc-jcFiBM jIotxr">Copy</div></button></div><div tabindex="0" class="sc-iJKPHa cJMweq sc-jObTYW fuSywj"><div class="redoc-json"><code><button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable "><span class="property token string">"code"</span>: <span class="token string">&quot;PVLE.374.00123&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"price"</span>: <span class="token string">&quot;75.00&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"status"</span>: <span class="token string">&quot;ASSIGNED&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"inspector"</span>: <span class="token string">&quot;João Silva&quot;</span></div></li></ul><span class="token punctuation">}</span></code></div></div></div></div></div></div></div></div></div></div></div></div></div><div class="sc-eldhqJ erAVi"></div></div></div>
+      <script>
+      const __redoc_state = {"menu":{"activeItemIdx":-1},"spec":{"data":{"openapi":"3.0.0","info":{"version":"1.33-saas","title":"Rede Vistorias ERP API — Guia SAAS","contact":{"email":"integracao@redevistorias.com.br"},"license":{"name":"Apache 2.0","url":"http://www.apache.org/licenses/LICENSE-2.0.html"},"description":"Documentação complementar da API da Rede Vistorias destinada **exclusivamente a unidades do tipo SAAS** para habilitar o **auto-aceite** e a **auto-atribuição de vistoriador** na criação de pedidos.\n\n> Para a documentação completa de todos os endpoints da API (autenticação, upload, webhooks, listagem e demais tipos de pedido), acesse a [Documentação Padrão da API](../latest).\n\n### Como funciona o fluxo SAAS\n\nQuando um pedido é criado via `POST /orders` para uma unidade executora do tipo **SAAS** e o payload informa o objeto `inspector` na raiz da requisição:\n1. O pedido é **aceito automaticamente** (`ACCEPTED`), sem necessidade de aprovação manual no painel.\n2. A plataforma busca o **vistoriador ativo** pertencente à unidade executora (`details.franchisee_id`).\n3. O pedido é **agendado e atribuído automaticamente** (`ASSIGNED`) seguindo as regras de vistoria acompanhada ou data de liberação (`details.allowed_at_date`).\n4. Caso a unidade executora **não** seja do tipo SAAS, o campo `inspector` é ignorado silenciosamente e o pedido segue o fluxo padrão.\n\n---\n\n### Regras de Busca do Vistoriador (`inspector`)\n\nA busca considera apenas vistoriadores ativos da unidade executora na seguinte ordem de prioridade:\n1. **`inspector.document`**: comparação por CPF/documento (ignorando pontuação).\n2. **`inspector.email`**: comparação exata (case-insensitive).\n3. **`inspector.name`**: correspondência tolerante a acentos, maiúsculas/minúsculas e espaços extras:\n   - Primeiro tenta match exato normalizado;\n   - Se não encontrar, tenta match por tokens contidos (ex.: `\"Joao Silva\"` encontra `\"João Carlos da Silva\"`), desde que haja apenas **1** candidato compatível.\n\n---\n\n### Regras de Agendamento Automático\n\n| Cenário | Data | Horário (duração 1h) | `flextime` |\n| :--- | :--- | :--- | :--- |\n| **Vistoria acompanhada** (`accompanied_inspection.is_accompanied = true` e `schedule_date` válido) | Data do `schedule_date` | Horário do `schedule_date` até `+1h` | `false` |\n| **Não acompanhada com `allowed_at_date`** (horário explícito ≠ `00:00`) | Data do `allowed_at_date` | Horário do `allowed_at_date` até `+1h` | `true` |\n| **Não acompanhada com `allowed_at_date`** (sem horário ou `00:00:00`) | Data do `allowed_at_date` | 1º slot livre de 1h entre `08:00` e `18:00` (considera agenda e indisponibilidades; fallback `08:00–09:00`) | `true` |\n| **Não acompanhada sem `allowed_at_date`** (ou data no passado) | Próximo dia útil (seg–sex) | 1º slot livre de 1h entre `08:00` e `18:00` (considera agenda e indisponibilidades; fallback `08:00–09:00`) | `true` |\n\n---\n\n### Tratamento de Falhas na Atribuição (`warning`)\n\nO pedido **nunca falha** por problemas ao localizar ou atribuir o vistoriador. Se o aceite automático ocorrer mas não for possível atribuir, o pedido permanece `ACCEPTED` para atribuição manual e a resposta inclui o objeto `warning`:\n\n| Código | Motivo |\n| :--- | :--- |\n| `INSPECTOR_NOT_FOUND` | Nenhum vistoriador ativo encontrado na unidade SAAS para os critérios informados. |\n| `INSPECTOR_AMBIGUOUS` | Mais de um vistoriador ativo compatível com o critério informado (envie `document` ou `email` para desambiguar). |\n| `INSPECTOR_DEVICE_NOT_CONNECTED` | O vistoriador encontrado ainda não possui dispositivo conectado no aplicativo. |\n| `AUTO_ASSIGN_FAILED` | Erro interno inesperado ao tentar atribuir; o pedido permanece aceito para agendamento manual. |\n\n---\n\n### Webhooks (`order.accepted` e `inspection.assigned`)\n\nApós a resposta da criação do pedido, os webhooks são disparados de forma assíncrona na seguinte ordem:\n1. **`order.accepted`** (`status: \"ACCEPTED\"`): enviado imediatamente após a resposta da requisição.\n2. **`inspection.assigned`** (`status: \"ASSIGNED\"`): enviado em seguida quando a auto-atribuição é concluída, com um pequeno atraso intencional (~1 segundo) para garantir o recebimento após o `order.accepted`.\n\n> **Importante:** Por serem processados de forma assíncrona em fila, os webhooks podem chegar com algum atraso em relação à resposta síncrona do `POST /orders`.\n"},"servers":[{"url":"https://api.sandbox.redevistorias.com.br/erp","description":"Sandbox"},{"url":"https://api.redevistorias.com.br/erp","description":"Produção"}],"tags":[{"name":"Pedidos (SAAS)","description":"Criação de pedidos com auto-aceite e auto-atribuição de vistoriador para franquias do tipo SAAS."}],"paths":{"/orders":{"post":{"tags":["Pedidos (SAAS)"],"summary":"Criar pedido com auto-atribuição de vistoriador (SAAS)","description":"Cria um novo pedido de vistoria direcionado a uma unidade SAAS (`details.franchisee_id`) com o objeto opcional `inspector` na raiz do payload.\n","operationId":"createSaasOrder","parameters":[{"in":"header","name":"Authorization","required":true,"example":"Bearer eyJ0eXAiOiJKV1QiL...","schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/SaasOrderRequest"},"examples":{"naoAcompanhadaComDataLiberacao":{"summary":"Não acompanhada com allowed_at_date","value":{"details":{"building_id":"AP-402","building_type":"Apartamento","area":72.5,"inspection_type":"entrada","furnished":"unfurnished","franchisee_id":374,"allowed_at_date":"2026-12-10 14:00:00"},"address":{"street":"Rua das Flores","number":"120","neighborhood":"Centro","city":"Porto Alegre","state":"RS","zipcode":"90000-000"},"inspector":{"name":"Joao Silva"}}},"acompanhada":{"summary":"Vistoria acompanhada com document e email","value":{"details":{"building_id":"CASA-15","building_type":"Casa","area":140,"inspection_type":"entrada","furnished":"semi-furnished","franchisee_id":374},"address":{"street":"Av. Brasil","number":"500","neighborhood":"Jardins","city":"Porto Alegre","state":"RS","zipcode":"90000-000"},"accompanied_inspection":{"is_accompanied":true,"companion_name":"Maria Souza","companion_contact":"(51) 99999-0000","schedule_date":"2026-12-12 10:30:00"},"inspector":{"name":"João Silva","document":"123.456.789-00","email":"joao@imobiliaria.com.br"}}}}}}},"responses":{"200":{"description":"Pedido criado com sucesso (com ou sem warning na auto-atribuição)","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SaasOrderResponse"},"examples":{"atribuidoComSucesso":{"summary":"Auto-aceito e atribuído com sucesso","value":{"code":"PVLE.374.00123","price":"75.00","status":"ASSIGNED","inspector":"João Silva"}},"aceitoComWarning":{"summary":"Auto-aceito, mas sem atribuição (com warning)","value":{"code":"PVLE.374.00124","price":"75.00","status":"ACCEPTED","warning":{"code":"INSPECTOR_NOT_FOUND","message":"Order was accepted, but no active inspector matched the provided criteria."}}}}}}},"400":{"description":"Payload inválido"},"401":{"description":"Não autorizado"}}}}},"components":{"schemas":{"SaasOrderRequest":{"type":"object","required":["details","address"],"properties":{"details":{"$ref":"#/components/schemas/Details"},"address":{"$ref":"#/components/schemas/Address"},"accompanied_inspection":{"$ref":"#/components/schemas/AccompaniedInspection"},"inspector":{"$ref":"#/components/schemas/Inspector"}}},"Details":{"type":"object","required":["building_type","area","inspection_type","furnished"],"properties":{"building_id":{"type":"string","nullable":true,"example":"AP-402","description":"Identificação do imóvel."},"building_type":{"type":"string","enum":["Apartamento","Casa","Galpão","Garagem","Kitinete","Loft","Loja","Prédio","Sala","Duplex","Terreno"],"example":"Apartamento"},"area":{"type":"number","example":72.5,"description":"Área do imóvel em m²."},"inspection_type":{"type":"string","enum":["entrada","inventario","saida","transferencia","conferencia","fotosDeCaptacao","tourVirtual","aditivo"],"example":"entrada"},"furnished":{"type":"string","enum":["furnished","semi-furnished","unfurnished"],"example":"unfurnished"},"franchisee_id":{"type":"integer","example":374,"description":"ID da unidade SAAS executora do pedido."},"allowed_at_date":{"type":"string","example":"2026-12-10 14:00:00","description":"Data e hora de liberação do imóvel (`YYYY-MM-DD HH:mm:ss` ou `YYYY-MM-DD`). Utilizado no agendamento automático quando a vistoria não é acompanhada."}}},"Address":{"type":"object","required":["street","number","neighborhood","city","state"],"properties":{"street":{"type":"string","example":"Rua das Flores"},"number":{"type":"string","example":"120"},"complement":{"type":"string","nullable":true},"neighborhood":{"type":"string","example":"Centro"},"city":{"type":"string","example":"Porto Alegre"},"state":{"type":"string","example":"RS"},"zipcode":{"type":"string","example":"90000-000"}}},"AccompaniedInspection":{"type":"object","properties":{"is_accompanied":{"type":"boolean","nullable":true,"example":true},"companion_name":{"type":"string","nullable":true,"example":"Maria Souza"},"companion_contact":{"type":"string","nullable":true,"example":"(51) 99999-0000"},"schedule_date":{"type":"string","nullable":true,"example":"2026-12-12 10:30:00","description":"Data e hora da vistoria acompanhada (`YYYY-MM-DD HH:mm:ss`). Quando `is_accompanied` é `true`, define o horário fixo (`flextime = false`)."}}},"Inspector":{"type":"object","nullable":true,"description":"Critérios para busca e auto-atribuição de vistoriador ativo na unidade SAAS. Ao menos um campo deve ser informado.","properties":{"document":{"type":"string","nullable":true,"example":"123.456.789-00","description":"CPF/documento do vistoriador (prioridade 1 na busca)."},"email":{"type":"string","nullable":true,"example":"joao@imobiliaria.com.br","description":"E-mail do vistoriador (prioridade 2 na busca)."},"name":{"type":"string","nullable":true,"example":"Joao Silva","description":"Nome do vistoriador com busca tolerante a acentos, caixa e espaços (prioridade 3 na busca)."}}},"SaasOrderResponse":{"type":"object","properties":{"code":{"type":"string","example":"PVLE.374.00123","description":"Código do pedido criado."},"price":{"type":"string","nullable":true,"example":"75.00","description":"Valor em créditos formatado."},"status":{"type":"string","nullable":true,"enum":["ACCEPTED","ASSIGNED"],"example":"ASSIGNED","description":"Status atual do pedido retornado quando o objeto `inspector` é enviado."},"inspector":{"type":"string","nullable":true,"example":"João Silva","description":"Nome do vistoriador atribuído automaticamente (quando a atribuição é concluída)."},"warning":{"$ref":"#/components/schemas/AutoAssignWarning"}}},"AutoAssignWarning":{"type":"object","nullable":true,"description":"Retornado apenas quando o pedido foi aceito (`ACCEPTED`), mas não pôde ser atribuído automaticamente.","properties":{"code":{"type":"string","enum":["INSPECTOR_NOT_FOUND","INSPECTOR_AMBIGUOUS","INSPECTOR_DEVICE_NOT_CONNECTED","AUTO_ASSIGN_FAILED"],"example":"INSPECTOR_NOT_FOUND"},"message":{"type":"string","example":"Order was accepted, but no active inspector matched the provided criteria."}}}}}}},"searchIndex":{"store":["tag/Pedidos-(SAAS)","tag/Pedidos-(SAAS)/operation/createSaasOrder"],"index":{"version":"2.3.9","fields":["title","description"],"fieldVectors":[["title/0",[0,0.372,1,0.372]],["description/0",[0,0.315,1,0.315,2,0.759,3,0.195,4,0.146,5,0.759,6,0.759,7,0.2,8,0.2,9,0.759,10,0.759,11,0.759]],["title/1",[0,0.234,1,0.234,3,0.109,4,0.109,7,0.149,8,0.149,12,0.565]],["description/1",[0,0.265,1,0.265,3,0.123,4,0.123,13,0.638,14,0.638,15,0.638,16,0.638,17,0.638,18,0.638,19,0.638,20,0.638,21,0.638,22,0.638,23,0.638,24,0.638,25,0.638,26,0.638,27,0.638,28,0.638]]],"invertedIndex":[["auto-aceit",{"_index":5,"title":{},"description":{"0":{}}}],["auto-atribuição",{"_index":7,"title":{"1":{}},"description":{"0":{}}}],["com",{"_index":4,"title":{"1":{}},"description":{"0":{},"1":{}}}],["cria",{"_index":13,"title":{},"description":{"1":{}}}],["criar",{"_index":12,"title":{"1":{}},"description":{}}],["criação",{"_index":2,"title":{},"description":{"0":{}}}],["de",{"_index":3,"title":{"1":{}},"description":{"0":{},"1":{}}}],["details.franchisee_id",{"_index":20,"title":{},"description":{"1":{}}}],["direcionado",{"_index":17,"title":{},"description":{"1":{}}}],["e",{"_index":6,"title":{},"description":{"0":{}}}],["franquia",{"_index":10,"title":{},"description":{"0":{}}}],["inspector",{"_index":24,"title":{},"description":{"1":{}}}],["na",{"_index":25,"title":{},"description":{"1":{}}}],["novo",{"_index":15,"title":{},"description":{"1":{}}}],["o",{"_index":21,"title":{},"description":{"1":{}}}],["objeto",{"_index":22,"title":{},"description":{"1":{}}}],["opcion",{"_index":23,"title":{},"description":{"1":{}}}],["order",{"_index":28,"title":{},"description":{"1":{}}}],["para",{"_index":9,"title":{},"description":{"0":{}}}],["payload",{"_index":27,"title":{},"description":{"1":{}}}],["pedido",{"_index":0,"title":{"0":{},"1":{}},"description":{"0":{},"1":{}}}],["raiz",{"_index":26,"title":{},"description":{"1":{}}}],["saa",{"_index":1,"title":{"0":{},"1":{}},"description":{"0":{},"1":{}}}],["tipo",{"_index":11,"title":{},"description":{"0":{}}}],["um",{"_index":14,"title":{},"description":{"1":{}}}],["uma",{"_index":18,"title":{},"description":{"1":{}}}],["unidad",{"_index":19,"title":{},"description":{"1":{}}}],["vistoria",{"_index":16,"title":{},"description":{"1":{}}}],["vistoriador",{"_index":8,"title":{"1":{}},"description":{"0":{}}}]],"pipeline":[]}},"options":{}};
+
+      var container = document.getElementById('redoc');
+      Redoc.hydrate(__redoc_state, container);
+
+      </script>
+</body>
+
+</html>
