@@ -1,6 +1,8 @@
 apis:
   main:
     root: 1.33/openapi_1.33.yaml
+  saas:
+    root: saas/openapi_saas.yaml
 
 rules:
   security-defined: off

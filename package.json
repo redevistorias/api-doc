@@ -5,7 +5,9 @@
   "scripts": {
     "build": "redocly build-docs 1.33/openapi_1.33.yaml --output 1.33/index.html",
     "lint": "redocly lint 1.33/openapi_1.33.yaml",
-    "preview": "redocly preview-docs 1.33/openapi_1.33.yaml"
+    "preview": "redocly preview-docs 1.33/openapi_1.33.yaml",
+    "build:saas": "redocly build-docs saas/openapi_saas.yaml --output saas/index.html",
+    "lint:saas": "redocly lint saas/openapi_saas.yaml"
   },
   "devDependencies": {
     "@redocly/cli": "^1.34.22"
